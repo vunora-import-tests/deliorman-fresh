@@ -23,6 +23,8 @@ import { NewYearPromoModal } from "./campaigns/new-year/NewYearPromoModal";
 import { NewYearTicker } from "./campaigns/new-year/NewYearTicker";
 import { NEW_YEAR_PREVIEW_PARAM } from "./campaigns/new-year/newYearCampaign";
 import { useNewYearCampaign } from "./campaigns/new-year/useNewYearCampaign";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
+import { useLocale } from "next-intl";
 
 interface MasaClientProps {
   initialLocale?: Locale;
@@ -37,6 +39,8 @@ function formatTime(seconds: number): string {
 }
 
 export default function MasaClient({ initialLocale = "bg", serverNowMs }: MasaClientProps) {
+  const { data: cmsPage } = fetchPageClient("table", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const searchParams = useSearchParams();
   const vipSecret = searchParams.get("vip")?.trim() || "";
   const isVipLink = vipSecret.length > 0;
@@ -224,8 +228,8 @@ export default function MasaClient({ initialLocale = "bg", serverNowMs }: MasaCl
             <footer className={styles.footer}>
               <p className={styles.footerNote}>{t(locale, "colophon")}</p>
               <p className={styles.footerCredit}>
-                <a href="https://portfolio.melihzafer.me" target="_blank" rel="noopener noreferrer">
-                  Powered by Melih Hyusein
+                <a href={f.masa_client_link_href_1 ?? 'https://portfolio.melihzafer.me'} target="_blank" rel="noopener noreferrer">
+                  {f.masa_client_link_label_1 ?? 'Powered by Melih Hyusein'}
                 </a>
               </p>
             </footer>
