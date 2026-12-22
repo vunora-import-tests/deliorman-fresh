@@ -4,6 +4,8 @@ import { X } from "lucide-react";
 import { MENU_IMAGES_ENABLED } from "./masaConstants";
 import { t } from "./masaTranslations";
 import type { Locale, MasaStyles } from "./masaTypes";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
+import { useLocale } from "next-intl";
 
 interface MasaDrawerProps {
   locale: Locale;
@@ -32,6 +34,8 @@ export function MasaDrawer({
   showImages,
   onShowImagesChange,
 }: MasaDrawerProps) {
+  const { data: cmsPage } = fetchPageClient("table", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   // Lock body scroll while the drawer is open.
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -56,7 +60,7 @@ export function MasaDrawer({
             type="button"
             className={styles.drawerClose}
             onClick={onClose}
-            aria-label={t(locale, "closeMenu")}
+            aria-label={f.masa_drawer_button_label_1 ?? t(locale, "closeMenu")}
           >
             <X size={20} aria-hidden="true" />
           </button>
