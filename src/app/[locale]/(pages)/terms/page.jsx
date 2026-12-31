@@ -5,8 +5,6 @@ import { buildAlternates } from "@/src/i18n/seo";
 import PageBanner from "@components/PageBanner";
 
 import { getTermsContent } from "./content";
-import { fetchPage, readFields, vunoraLocale } from "../../../../lib/vunora";
-import { cookies } from "next/headers";
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -26,8 +24,6 @@ export async function generateMetadata() {
 }
 
 export default async function TermsPage() {
-  const { data: cmsPage } = await fetchPage("terms", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
-  const f = readFields(cmsPage);
   const locale = await getLocale();
   const content = getTermsContent(locale);
   const { banner, sections } = content;
@@ -36,9 +32,9 @@ export default async function TermsPage() {
     <>
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner
-          pageTitle={f.banner_page_title_1 ?? banner.pageTitle}
-          description={f.banner_description_1 ?? banner.description}
-          breadTitle={f.banner_bread_title_1 ?? banner.breadTitle}
+          pageTitle={banner.pageTitle}
+          description={banner.description}
+          breadTitle={banner.breadTitle}
         />
       </div>
 
@@ -48,87 +44,87 @@ export default async function TermsPage() {
             <div className="container tst-p-60-60">
               <div className="row">
                 <div className="col-lg-10 offset-lg-1">
-                  <h3 className="tst-mb-30">{f.sections_general_title_1 ?? sections.general.title}</h3>
+                  <h3 className="tst-mb-30">{sections.general.title}</h3>
                   {sections.general.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="tst-text tst-mb-15">
                       {paragraph}
                     </p>
                   ))}
 
-                  <h4 className="tst-mb-15">{f.sections_reservation_request_title_1 ?? sections.reservationRequest.title}</h4>
+                  <h4 className="tst-mb-15">{sections.reservationRequest.title}</h4>
                   <ul className="tst-text tst-mb-30">
                     {sections.reservationRequest.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
 
-                  <h3 className="tst-mb-30">{f.sections_personal_data_title_1 ?? sections.personalData.title}</h3>
+                  <h3 className="tst-mb-30">{sections.personalData.title}</h3>
                   {sections.personalData.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="tst-text tst-mb-15">
                       {paragraph}
                     </p>
                   ))}
 
-                  <h4 className="tst-mb-15">{f.sections_data_controller_title_1 ?? sections.dataController.title}</h4>
+                  <h4 className="tst-mb-15">{sections.dataController.title}</h4>
                   {sections.dataController.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="tst-text tst-mb-30">
                       {paragraph}
                     </p>
                   ))}
 
-                  <h4 className="tst-mb-15">{f.sections_collected_data_title_1 ?? sections.collectedData.title}</h4>
+                  <h4 className="tst-mb-15">{sections.collectedData.title}</h4>
                   <ul className="tst-text tst-mb-30">
                     {sections.collectedData.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
 
-                  <h4 className="tst-mb-15">{f.sections_ip_address_title_1 ?? sections.ipAddress.title}</h4>
+                  <h4 className="tst-mb-15">{sections.ipAddress.title}</h4>
                   {sections.ipAddress.paragraphs.map((paragraph, index) => (
                     <p key={paragraph} className={`tst-text ${index === sections.ipAddress.paragraphs.length - 1 ? "tst-mb-30" : "tst-mb-15"}`}>
                       {paragraph}
                     </p>
                   ))}
 
-                  <h4 className="tst-mb-15">{f.sections_usage_title_1 ?? sections.usage.title}</h4>
+                  <h4 className="tst-mb-15">{sections.usage.title}</h4>
                   <ul className="tst-text tst-mb-30">
                     {sections.usage.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
 
-                  <h4 className="tst-mb-15">{f.sections_legal_basis_title_1 ?? sections.legalBasis.title}</h4>
+                  <h4 className="tst-mb-15">{sections.legalBasis.title}</h4>
                   {sections.legalBasis.paragraphs.map((paragraph, index) => (
                     <p key={paragraph} className={`tst-text ${index === sections.legalBasis.paragraphs.length - 1 ? "tst-mb-30" : "tst-mb-15"}`}>
                       {paragraph}
                     </p>
                   ))}
 
-                  <h4 className="tst-mb-15">{f.sections_retention_title_1 ?? sections.retention.title}</h4>
+                  <h4 className="tst-mb-15">{sections.retention.title}</h4>
                   {sections.retention.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="tst-text tst-mb-30">
                       {paragraph}
                     </p>
                   ))}
 
-                  <h4 className="tst-mb-15">{f.sections_processors_title_1 ?? sections.processors.title}</h4>
+                  <h4 className="tst-mb-15">{sections.processors.title}</h4>
                   {sections.processors.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="tst-text tst-mb-30">
                       {paragraph}
                     </p>
                   ))}
 
-                  <h4 className="tst-mb-15">{f.sections_rights_title_1 ?? sections.rights.title}</h4>
+                  <h4 className="tst-mb-15">{sections.rights.title}</h4>
                   <ul className="tst-text tst-mb-30">
                     {sections.rights.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
 
-                  <p className="tst-text tst-mb-30">{f.sections_complaint_1 ?? sections.complaint}</p>
+                  <p className="tst-text tst-mb-30">{sections.complaint}</p>
 
-                  <h4 className="tst-mb-15">{f.sections_contact_title_1 ?? sections.contact.title}</h4>
-                  <p className="tst-text tst-mb-0">{f.sections_contact_lead_1 ?? sections.contact.lead}</p>
+                  <h4 className="tst-mb-15">{sections.contact.title}</h4>
+                  <p className="tst-text tst-mb-0">{sections.contact.lead}</p>
                   <ul className="tst-text">
                     {sections.contact.items.map((item) => (
                       <li key={item}>{item}</li>
@@ -137,7 +133,7 @@ export default async function TermsPage() {
 
                   <div className="tst-spacer tst-white"></div>
                   <p className="tst-text" style={{ opacity: 0.8 }}>
-                    {f.content_updated_1 ?? content.updated}
+                    {content.updated}
                   </p>
                 </div>
               </div>

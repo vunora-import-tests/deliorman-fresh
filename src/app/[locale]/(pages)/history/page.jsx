@@ -13,8 +13,6 @@ import SubscribeSection from "@components/sections/Subscribe";
 import { buildAlternates } from "@/src/i18n/seo";
 
 import { getLegacyPageCopy } from "../pageCopy";
-import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
-import { cookies } from "next/headers";
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -34,8 +32,6 @@ export async function generateMetadata() {
 }
 
 async function History() {
-  const { data: cmsPage } = await fetchPage("history", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
-  const f = readFields(cmsPage);
   const locale = await getLocale();
   const copy = getLegacyPageCopy("history", locale);
 
@@ -49,62 +45,61 @@ async function History() {
     {
       "image": {
         "url": "/img/history/1.webp",
-        "alt": (f.text_2 ?? 'img')
+        "alt": "img"
       },
-      "title": (f.text_3 ?? 'Our first, modest restaurant was founded'),
+      "title": "Our first, modest restaurant was founded",
       "year": "1996",
-      "text": (f.text_4 ?? 'Assumenda possimus eaque illo iste, autem. Porro eveniet, autem ipsam vitae amet repellat repudiandae tenetur, quod corrupti consectetur cum? Repudiandae dignissimos fugiat sit nam. Tempore aspernatur.')
+      "text": "Assumenda possimus eaque illo iste, autem. Porro eveniet, autem ipsam vitae amet repellat repudiandae tenetur, quod corrupti consectetur cum? Repudiandae dignissimos fugiat sit nam. Tempore aspernatur."
     },
     {
       "image": {
         "url": "/img/history/2.webp",
-        "alt": (f.text_5 ?? 'img')
+        "alt": "img"
       },
-      "title": (f.text_6 ?? 'Oscar Numan has started cooking <br>for you'),
+      "title": "Oscar Numan has started cooking <br>for you",
       "year": "2001",
-      "text": (f.text_7 ?? 'Assumenda possimus eaque illo iste, autem. Porro eveniet, autem ipsam vitae amet repellat repudiandae tenetur, quod corrupti consectetur cum? Repudiandae dignissimos fugiat sit nam. Tempore aspernatur.')
+      "text": "Assumenda possimus eaque illo iste, autem. Porro eveniet, autem ipsam vitae amet repellat repudiandae tenetur, quod corrupti consectetur cum? Repudiandae dignissimos fugiat sit nam. Tempore aspernatur."
     },
     {
       "image": {
         "url": "/img/history/3.webp",
-        "alt": (f.text_8 ?? 'img')
+        "alt": "img"
       },
-      "title": (f.text_9 ?? 'A new restaurant has been established in London'),
+      "title": "A new restaurant has been established in London",
       "year": "2004",
-      "text": (f.text_10 ?? 'Assumenda possimus eaque illo iste, autem. Quod corrupti consectetur cum. Repudiandae dignissimos fugiat sit nam. Tempore aspernatur.')
+      "text": "Assumenda possimus eaque illo iste, autem. Quod corrupti consectetur cum. Repudiandae dignissimos fugiat sit nam. Tempore aspernatur."
     },
     {
       "image": {
         "url": "/img/history/4.webp",
-        "alt": (f.text_11 ?? 'img')
+        "alt": "img"
       },
-      "title": (f.text_12 ?? 'A new restaurant was opened in Paris'),
+      "title": "A new restaurant was opened in Paris",
       "year": "2010",
-      "text": (f.text_13 ?? 'Porro eveniet, autem ipsam vitae amet repellat repudiandae tenetur, quod corrupti consectetur cum? Repudiandae dignissimos fugiat sit nam. Tempore aspernatur.')
+      "text": "Porro eveniet, autem ipsam vitae amet repellat repudiandae tenetur, quod corrupti consectetur cum? Repudiandae dignissimos fugiat sit nam. Tempore aspernatur."
     },
     {
       "image": {
         "url": "/img/history/5.webp",
-        "alt": (f.text_14 ?? 'img')
+        "alt": "img"
       },
-      "title": (f.text_15 ?? 'We got a <br>Michelin star'),
+      "title": "We got a <br>Michelin star",
       "year": "2012",
-      "text": (f.text_16 ?? 'Assumenda possimus eaque illo iste, autem. Porro eveniet, autem ipsam vitae amet repellat repudiandae tenetur, quod corrupti consectetur cum? Repudiandae dignissimos fugiat sit nam. Tempore aspernatur.')
+      "text": "Assumenda possimus eaque illo iste, autem. Porro eveniet, autem ipsam vitae amet repellat repudiandae tenetur, quod corrupti consectetur cum? Repudiandae dignissimos fugiat sit nam. Tempore aspernatur."
     },
     {
       "image": {
         "url": "/img/history/6.webp",
-        "alt": (f.text_17 ?? 'img')
+        "alt": "img"
       },
-      "title": (f.text_18 ?? 'Established own address delivery'),
+      "title": "Established own address delivery",
       "year": "2019",
-      "text": (f.text_19 ?? 'Porro eveniet, autem ipsam vitae amet repellat repudiandae tenetur, quod corrupti consectetur cum? Repudiandae dignissimos fugiat sit nam. Tempore aspernatur.')
+      "text": "Porro eveniet, autem ipsam vitae amet repellat repudiandae tenetur, quod corrupti consectetur cum? Repudiandae dignissimos fugiat sit nam. Tempore aspernatur."
     }
   ];
 
-  const sections = {
-    tst_dynamic_banner: (f) => (
-      /* vunora-anchor: fragment[0]/div[0] */
+  return (
+    <>
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner
           pageTitle={copy.pageTitle}
@@ -113,9 +108,6 @@ async function History() {
           breadTitle={copy.breadTitle}
         />
       </div>
-    ),
-    tst_dynamic_content: (f) => (
-      /* vunora-anchor: fragment[0]/div[1] */
       <div id="tst-dynamic-content" className="tst-dynamic-content">
         <div className="tst-content-frame">
           <div className="tst-content-box">
@@ -173,11 +165,6 @@ async function History() {
           </div>
         </div>
       </div>
-    ),
-  }
-  return (
-    <>
-      <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['tst_dynamic_banner', 'tst_dynamic_content']} />
     </>
   );
 };

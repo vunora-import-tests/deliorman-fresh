@@ -6,8 +6,6 @@ import type { Locale } from "../../masaTypes";
 import { NewYearArt } from "./NewYearArt";
 import { getNewYearCopy, NEW_YEAR_PHONE_HREF } from "./newYearCampaign";
 import styles from "./newYear.module.scss";
-import { fetchPageClient, useFields, readVunoraVisitorId } from "../../../../lib/vunora";
-import { useLocale } from "next-intl";
 
 interface NewYearPromoModalProps {
   locale: Locale;
@@ -17,8 +15,6 @@ interface NewYearPromoModalProps {
 const TITLE_ID = "new-year-promo-title";
 
 export function NewYearPromoModal({ locale, onClose }: NewYearPromoModalProps) {
-  const { data: cmsPage } = fetchPageClient("table", { locale: useLocale(), visitorId: readVunoraVisitorId() });
-  const f = useFields(cmsPage);
   const copy = getNewYearCopy(locale);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -80,7 +76,7 @@ export function NewYearPromoModal({ locale, onClose }: NewYearPromoModalProps) {
             type="button"
             className={styles.close}
             onClick={onClose}
-            aria-label={f.new_year_promo_modal_close_1 ?? copy.close}
+            aria-label={copy.close}
           >
             <X size={20} aria-hidden="true" />
           </button>

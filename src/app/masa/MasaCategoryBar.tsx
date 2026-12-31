@@ -4,8 +4,6 @@ import { useEffect, useRef } from "react";
 import { getCategoryIcon } from "./masaCategoryIcons";
 import { localized } from "./masaMenuUtils";
 import type { Locale, MasaStyles, QrMenuCategory } from "./masaTypes";
-import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
-import { useLocale } from "next-intl";
 
 interface MasaCategoryBarProps {
   categories: QrMenuCategory[];
@@ -23,8 +21,6 @@ export function MasaCategoryBar({
   locale,
   styles,
 }: MasaCategoryBarProps) {
-  const { data: cmsPage } = fetchPageClient("table", { locale: useLocale(), visitorId: readVunoraVisitorId() });
-  const f = useFields(cmsPage);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef<HTMLButtonElement>(null);
 
@@ -47,7 +43,7 @@ export function MasaCategoryBar({
   }, [activeCategoryId, categories]);
 
   return (
-    <nav className={styles.catBar} aria-label={f.masa_category_bar_nav_aria_label_1 ?? 'Menu categories'}>
+    <nav className={styles.catBar} aria-label="Menu categories">
       <div className={styles.catScroller} ref={scrollerRef}>
         {categories.map((category) => {
           const Icon = getCategoryIcon(category.id);

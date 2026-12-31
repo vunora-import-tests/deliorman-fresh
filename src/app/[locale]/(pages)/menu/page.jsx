@@ -10,8 +10,6 @@ import NewSpecialtiesCTA from "@components/sections/NewSpecialtiesCTALazy";
 import MenuFiltered from "@components/menu/MenuFiltered";
 import MenuAIAssistant from "@components/menu/ai/MenuAIAssistant";
 import { buildAlternates } from "@/src/i18n/seo";
-import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
-import { cookies } from "next/headers";
 
 export async function generateMetadata() {
   const t = await getTranslations("meta");
@@ -29,26 +27,21 @@ export async function generateMetadata() {
 }
 
 const Menu1 = async () => {
-  const { data: cmsPage } = await fetchPage("menu", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
-  const f = readFields(cmsPage);
   const [t, locale] = await Promise.all([
     getTranslations("menu"),
     getLocale(),
   ]);
   const menuData = getLocalizedMenuData(locale);
-  const sections = {
-    tst_dynamic_banner: (f) => (
-      /* vunora-anchor: fragment[0]/div[0] */
+  return (
+    <>
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner 
-          pageTitle={f.text_1 ?? t("pageTitle")} 
-          description={f.text_2 ?? t("pageDescription")} 
-          breadTitle={f.text_3 ?? t("breadTitle")} 
+          pageTitle={t("pageTitle")} 
+          description={t("pageDescription")} 
+          breadTitle={t("breadTitle")} 
         />
       </div>
-    ),
-    tst_dynamic_content: (f) => (
-      /* vunora-anchor: fragment[0]/div[1] */
+      
       <div id="tst-dynamic-content" className="tst-dynamic-content">
         <div className="tst-content-frame">
           <div className="tst-content-box">
@@ -70,11 +63,6 @@ const Menu1 = async () => {
         <br />
         <NewSpecialtiesCTA />
       </div>
-    ),
-  }
-  return (
-    <>
-      <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['tst_dynamic_banner', 'tst_dynamic_content']} />
     </>
   );
 };

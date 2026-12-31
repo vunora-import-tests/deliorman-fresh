@@ -6,8 +6,6 @@ import { MENU_IMAGES_ENABLED } from "./masaConstants";
 import { formatPrice, localized } from "./masaMenuUtils";
 import { t } from "./masaTranslations";
 import type { Locale, MasaStyles, QrMenuCategory } from "./masaTypes";
-import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
-import { useLocale } from "next-intl";
 
 interface MasaMenuListProps {
   activeCategory: QrMenuCategory | undefined;
@@ -24,8 +22,6 @@ export function MasaMenuList({
   styles,
   showImages,
 }: MasaMenuListProps) {
-  const { data: cmsPage } = fetchPageClient("table", { locale: useLocale(), visitorId: readVunoraVisitorId() });
-  const f = useFields(cmsPage);
   if (!activeCategory) return null;
 
   const title = localized(activeCategory.title, locale);
@@ -44,7 +40,7 @@ export function MasaMenuList({
       </div>
 
       {cards.length > 0 ? (
-        <div className={styles.photoStrip} aria-label={f.masa_menu_list_text_1 ?? t(locale, "photoCaption")}>
+        <div className={styles.photoStrip} aria-label={t(locale, "photoCaption")}>
           {cards.map((card, index) => (
             <figure key={card.src} className={styles.photoCard}>
               <div className={styles.photoFrame}>

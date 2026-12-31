@@ -37,7 +37,6 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import LazyLayoutWidgets from "@components/common/LazyLayoutWidgets";
 import MobileBottomNav from "@components/common/MobileBottomNav";
-import { VunoraSiteCode } from "./vunora-site-code";
 
 // IMPORTANT: This must match the real canonical domain used in production.
 // Google uses it to resolve icon/manifest URLs.
@@ -191,7 +190,6 @@ const Layouts = async ({ children }) => {
         }}
         suppressHydrationWarning
       >
-        <VunoraSiteCode slot="head" />
         {/* Skip to main content link for keyboard/screen reader users */}
         <a href="#main-content" className="tst-skip-link">
           {t('skipToContent')}
@@ -225,7 +223,6 @@ const Layouts = async ({ children }) => {
             <SpeedInsights />
           </>
         ) : null}
-        <VunoraSiteCode slot="body-end" />
       </body>
     </html>
   )

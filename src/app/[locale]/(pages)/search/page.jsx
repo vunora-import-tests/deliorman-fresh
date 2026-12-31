@@ -6,8 +6,6 @@ import PageBanner from "@components/PageBanner";
 import Sidebar from "@components/Sidebar";
 import MenuSearch from "@components/search/MenuSearch";
 import { buildAlternates } from "@/src/i18n/seo";
-import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
-import { cookies } from "next/headers";
 
 function normalizeDiacritics(str) {
   if (!str) return "";
@@ -84,8 +82,6 @@ export async function generateMetadata() {
 }
 
 export default async function Search({ searchParams }) {
-  const { data: cmsPage } = await fetchPage("search", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
-  const f = readFields(cmsPage);
   const t = await getTranslations("searchPage");
   const locale = await getLocale();
   
@@ -114,17 +110,13 @@ export default async function Search({ searchParams }) {
 
   const allMenuItems = [...specialtyItems, ...menuItems];
 
-  const sections = {
-    tst_dynamic_banner: (f) => (
-      /* vunora-anchor: fragment[0]/div[0] */
+  return (
+    <>
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
-        <Suspense fallback={<div>{f.text_1 ?? t("loading")}</div>}>
-          <PageBanner pageTitle={f.text_2 ?? t("pageTitleTemplate")} description={f.text_3 ?? t("pageDescription")} breadTitle={f.text_4 ?? t("breadTitle")} />
+        <Suspense fallback={<div>{t("loading")}</div>}>
+          <PageBanner pageTitle={t("pageTitleTemplate")} description={t("pageDescription")} breadTitle={t("breadTitle")} />
         </Suspense>
       </div>
-    ),
-    tst_dynamic_content: (f) => (
-      /* vunora-anchor: fragment[0]/div[1] */
       <div id="tst-dynamic-content" className="tst-dynamic-content">
         <div className="tst-content-frame">
           <div className="tst-content-box">
@@ -135,7 +127,7 @@ export default async function Search({ searchParams }) {
                 <div className="tst-mb-40">
                   <h5 className="tst-mb-20" style={{ color: "#05232B", textTransform: "uppercase", letterSpacing: "1px", fontSize: "13px" }}>
                     <i className="fas fa-file-alt" style={{ marginRight: "8px", color: "#f39c12" }}></i>
-                    {f.heading_1 ?? (t("pagesSection") || "Pages")}
+                    {t("pagesSection") || "Pages"}
                   </h5>
                   <div className="row">
                     {pageItems.map((item, idx) => (
@@ -152,7 +144,7 @@ export default async function Search({ searchParams }) {
 
               <div className="row">
                 <div className="col-lg-8">
-                  <Suspense fallback={<div>{f.text_5 ?? t("loading")}</div>}>
+                  <Suspense fallback={<div>{t("loading")}</div>}>
                     <MenuSearch items={allMenuItems} query={query} />
                   </Suspense>
                 </div>
@@ -166,11 +158,6 @@ export default async function Search({ searchParams }) {
           </div>
         </div>
       </div>
-    ),
-  }
-  return (
-    <>
-      <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['tst_dynamic_banner', 'tst_dynamic_content']} />
     </>
   );
 };
