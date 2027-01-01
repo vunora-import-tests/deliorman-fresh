@@ -247,7 +247,7 @@ export const termsContent = {
       collectedData: {
         title: "Hangi verileri topluyoruz",
         items: [
-          "Ad ve soyadı",
+          "Ad ve soyad",
           "Telefon numarası",
           "Tarih, saat ve misafir sayısı",
           "Varsa ek mesaj veya yorum",
