@@ -97,7 +97,7 @@ export const cateringServicesContent = {
     },
     intro: {
       eyebrow: "Our services",
-      title: "Catering and special service",
+      title: "Catering and event service",
       description:
         "We offer professional catering for all types of events - from small family gatherings to large corporate functions.",
     },
