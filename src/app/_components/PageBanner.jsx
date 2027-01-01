@@ -69,7 +69,7 @@ const PageBanner = ({ pageTitle, pageSubTitle = false, description, breadTitle, 
         ) : (
         <div className="tst-cover-frame">
           <Image
-            src="/img/outdoor_footage/IMG_9339.webp"
+            src={"/img/banners/hero-bg-3.webp"}
             alt={f.text_1 ?? tc("bannerImageAlt")}
             fill
             priority
