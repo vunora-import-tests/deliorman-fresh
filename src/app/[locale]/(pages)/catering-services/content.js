@@ -91,7 +91,7 @@ export const cateringServicesContent = {
         "Professional catering from Restaurant Deliorman for family celebrations, corporate events and special occasions in Samuil and the region.",
     },
     banner: {
-      pageTitle: "Event services",
+      pageTitle: "Services",
       description: "Professional catering service for your events",
       breadTitle: "Services",
     },
