@@ -109,7 +109,7 @@ export const cateringServicesContent = {
       imageAlt: "Catering services",
     },
     features: [
-      { title: "Minimum 10 portions", description: "Ideal for events" },
+      { title: "Minimum 10 portions", description: "Ideal for group events" },
       { title: "Fresh food", description: "Prepared to order" },
       { title: "Delivery", description: "On time and safe" },
       { title: "Custom menu", description: "Tailored to your needs" },
