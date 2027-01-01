@@ -7,8 +7,12 @@ import { SliderProps } from "@common/sliderProps";
 import { Swiper, SwiperSlide } from "swiper/react";
 import MenuItem from "@components/menu/MenuItem";
 import styles from "./MenuFiltered.module.scss";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const MenuFiltered = ({ heading = 0, categories }) => {
+  const sb = fetchSharedBlock("16006e3f1a537257", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const searchParams = useSearchParams();
   const initialCategorySlug = searchParams.get("category");
   const initialIndex = initialCategorySlug
@@ -117,7 +121,7 @@ const MenuFiltered = ({ heading = 0, categories }) => {
                 </div>
               </div>
               <p className="tst-text tst-mb-15" style={{ textAlign: 'center', fontSize: '14px', opacity: 0.7 }}>
-                {t("swipeHint")}
+                {f.para_1 ?? t("swipeHint")}
               </p>
               <div className="tst-spacer tst-spacer-only-bottom-space"></div>
             </div>

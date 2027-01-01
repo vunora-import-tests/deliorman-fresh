@@ -11,6 +11,7 @@ import styles from "./Testimonials.module.scss";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { fetchPageClient, useFields, readVunoraVisitorId, vunoraLocale } from "../../../lib/vunora";
 
 const StarRating = ({ rating }) => {
   const stars = [];
@@ -26,6 +27,8 @@ const StarRating = ({ rating }) => {
 };
 
 const Testimonials = () => {
+  const { data: cmsPage } = fetchPageClient("home", { locale: vunoraLocale(useLocale()), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const locale = useLocale();
   const t = useTranslations('components.testimonials');
   const prevRef = useRef(null);
@@ -47,7 +50,7 @@ const Testimonials = () => {
       <AnimateOnScroll initialVisible={true}>
         <div className={styles.header}>
           <div className="tst-suptitle tst-suptitle-center tst-mb-15">
-            {localizedData.subtitle}
+            {f.testimonials_localized_data_subtitle_1 ?? localizedData.subtitle}
           </div>
           <h3 className="tst-mb-30" dangerouslySetInnerHTML={{ __html: localizedData.title }} />
           <p className="tst-text">{localizedData.description}</p>
@@ -82,7 +85,7 @@ const Testimonials = () => {
         }}
         className={styles.swiperContainer}
         aria-roledescription="carousel"
-        aria-label={t('title')}
+        aria-label={f.testimonials_text_1 ?? t('title')}
       >
         {localizedData.items.map((item, key) => (
           <SwiperSlide key={`testimonial-${key}`}>
@@ -103,7 +106,7 @@ const Testimonials = () => {
         <button
           ref={prevRef}
           className={styles.navBtn}
-          aria-label={t('previousReview')}
+          aria-label={f.testimonials_button_label_1 ?? t('previousReview')}
         >
           <i className="fas fa-arrow-left"></i>
         </button>
@@ -111,7 +114,7 @@ const Testimonials = () => {
         <button
           ref={nextRef}
           className={styles.navBtn}
-          aria-label={t('nextReview')}
+          aria-label={f.testimonials_button_label_2 ?? t('nextReview')}
         >
           <i className="fas fa-arrow-right"></i>
         </button>

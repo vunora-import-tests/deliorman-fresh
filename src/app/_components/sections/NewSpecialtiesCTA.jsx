@@ -12,8 +12,12 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/effect-fade";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const NewSpecialtiesCTA = () => {
+  const sb = fetchSharedBlock("17eb2105c113a0d0", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
     const t = useTranslations("menu");
     const slides = t.raw("specialtiesSlides");
     const prevRef = useRef(null);
@@ -34,10 +38,10 @@ const NewSpecialtiesCTA = () => {
             <div className={styles.specialtiesSlider}>
                 <div className="container">
                     <div className={styles.navButtons}>
-                        <button ref={prevRef} className={styles.navBtn} aria-label={t("previousSpecialty")}>
+                        <button ref={prevRef} className={styles.navBtn} aria-label={f.button_label_1 ?? t("previousSpecialty")}>
                             <i className="fas fa-chevron-left"></i>
                         </button>
-                        <button ref={nextRef} className={styles.navBtn} aria-label={t("nextSpecialty")}>
+                        <button ref={nextRef} className={styles.navBtn} aria-label={f.button_label_2 ?? t("nextSpecialty")}>
                             <i className="fas fa-chevron-right"></i>
                         </button>
                     </div>

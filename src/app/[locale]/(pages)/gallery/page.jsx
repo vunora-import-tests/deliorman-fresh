@@ -7,6 +7,8 @@ import { useTranslations } from "next-intl";
 import PageBanner from "@components/PageBanner";
 import Lightbox from "@components/common/Lightbox";
 import styles from "./Gallery.module.scss";
+import { fetchPageClient, useFields, readVunoraVisitorId, VunoraSections } from "../../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const EMPTY_IMAGE = { src: '', alt: '', category: '' };
 
@@ -37,6 +39,8 @@ const IMAGE_SOURCES = {
 };
 
 const Gallery = () => {
+  const { data: cmsPage } = fetchPageClient("gallery", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const t = useTranslations("galleryPage");
   const [activeFilter, setActiveFilter] = useState('all');
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -107,16 +111,19 @@ const Gallery = () => {
     ? filteredImages.findIndex(img => img.src === currentImage.src)
     : -1;
 
-  return (
-    <>
+  const sections = {
+    tst_dynamic_banner: (f) => (
+      /* vunora-anchor: fragment[0]/div[0] */
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner
-          pageTitle={t("pageTitle")}
-          description={t("pageDescription")}
-          breadTitle={t("breadTitle")}
+          pageTitle={f.text_1 ?? t("pageTitle")}
+          description={f.text_2 ?? t("pageDescription")}
+          breadTitle={f.text_3 ?? t("breadTitle")}
         />
       </div>
-
+    ),
+    tst_dynamic_content: (f) => (
+      /* vunora-anchor: fragment[0]/div[1] */
       <div id="tst-dynamic-content" className="tst-dynamic-content">
         <div className="tst-content-frame">
           <div className="tst-content-box">
@@ -128,11 +135,11 @@ const Gallery = () => {
                   <div className="text-center">
                     <div className={`tst-suptitle tst-suptitle-center tst-mb-15 ${styles.suptitle}`}>
                       <i className={`fas fa-camera ${styles.suptitleIcon}`}></i>
-                      {t("introSuptitle")}
+                      {f.text_4 ?? t("introSuptitle")}
                     </div>
-                    <h3 className="tst-mb-30">{t("introTitle")}</h3>
+                    <h3 className="tst-mb-30">{f.heading_1 ?? t("introTitle")}</h3>
                     <p className="tst-text tst-text-lg">
-                      {t("introDescription")}
+                      {f.para_1 ?? t("introDescription")}
                     </p>
                   </div>
                 </div>
@@ -176,7 +183,7 @@ const Gallery = () => {
                       className={styles.masonryItem}
                       key={`${image.category}-${index}`}
                       onClick={() => openLightbox(image)}
-                      aria-label={image.alt ? t("openImageLabel", { image: image.alt }) : t("openImageFallback")}
+                      aria-label={image.alt ? t("openImageLabel", { image: image.alt }) : (f.button_label_1 ?? t("openImageFallback"))}
                     >
                       <Image
                         src={image.src}
@@ -201,7 +208,7 @@ const Gallery = () => {
                   <div className="col-12">
                     <div className="text-center tst-p-60-60">
                       <i className={`fas fa-images ${styles.noResultsIcon}`}></i>
-                      <h5 className={styles.noResultsHeading}>{t("noResults")}</h5>
+                      <h5 className={styles.noResultsHeading}>{f.heading_2 ?? t("noResults")}</h5>
                     </div>
                   </div>
                 </div>
@@ -211,8 +218,10 @@ const Gallery = () => {
           </div>
         </div>
       </div>
-
-      {/* Lightbox */}
+    ),
+    /* Lightbox */
+    lightbox: (f) => (
+      /* vunora-anchor: fragment[0]/lightbox[0] */
       <Lightbox
         src={currentImage.src}
         alt={currentImage.alt}
@@ -221,13 +230,18 @@ const Gallery = () => {
         onPrev={filteredImages.length > 1 ? navigatePrev : undefined}
         onNext={filteredImages.length > 1 ? navigateNext : undefined}
         counter={currentIndex >= 0 ? `${currentIndex + 1} / ${filteredImages.length}` : undefined}
-        dialogAriaLabel={currentImage.alt ? t("dialogLabel", { image: currentImage.alt }) : t("dialogLabelFallback")}
-        dialogFallbackLabel={t("dialogLabelFallback")}
-        closeButtonLabel={t("closeImage")}
-        previousButtonLabel={t("previousImage")}
-        nextButtonLabel={t("nextImage")}
-        imageAltFallback={t("openImageFallback")}
+        dialogAriaLabel={currentImage.alt ? t("dialogLabel", { image: currentImage.alt }) : (f.text_5 ?? t("dialogLabelFallback"))}
+        dialogFallbackLabel={f.text_6 ?? t("dialogLabelFallback")}
+        closeButtonLabel={f.text_7 ?? t("closeImage")}
+        previousButtonLabel={f.text_8 ?? t("previousImage")}
+        nextButtonLabel={f.text_9 ?? t("nextImage")}
+        imageAltFallback={f.text_10 ?? t("openImageFallback")}
       />
+    ),
+  }
+  return (
+    <>
+      <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['tst_dynamic_banner', 'tst_dynamic_content', 'lightbox']} />
     </>
   );
 };

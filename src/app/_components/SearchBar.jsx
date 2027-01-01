@@ -4,8 +4,12 @@ import { useCallback, useState, useEffect, useRef } from "react";
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from "next-intl";
 import { useRouter } from '@/src/i18n/navigation'
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../lib/vunora'
+import { useLocale } from 'next-intl'
 
 const SearchBarModule = () => {
+  const { data: cmsPage } = fetchPageClient('search', { locale: useLocale(), visitorId: readVunoraVisitorId() })
+  const f = useFields(cmsPage)
     const t = useTranslations("searchPage");
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -62,11 +66,11 @@ const SearchBarModule = () => {
                 onKeyDown={searchPressHandler}
                 required
                 id="searchField"
-                placeholder={t("inputPlaceholder")}
+                placeholder={f.search_bar_text_1 ?? t("inputPlaceholder")}
             />
             <button 
                 onClick={handleSubmit}
-                aria-label={t("submitLabel")}
+                aria-label={f.search_bar_button_label_1 ?? t("submitLabel")}
             >
                 <i className="fas fa-search"></i>
             </button>

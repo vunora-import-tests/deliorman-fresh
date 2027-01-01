@@ -16,6 +16,8 @@ import { budgetInEur, parseBudget } from "./wizard/budgetParse";
 import { recommend, type WizardPickFromLlm } from "./wizard/llmRecommend";
 import { getItemTags } from "./wizard/menuTags";
 import { isDrinkCategory, type BudgetStatus, type ScoredItem, type WizardAnswers, type WizardStep } from "./wizard/types";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
+import { useLocale } from "next-intl";
 
 interface MasaTasteWizardProps {
   categories: QrMenuCategory[];
@@ -709,6 +711,8 @@ export function MasaTasteWizard({
   soundEnabled = true,
   sessionToken = "",
 }: MasaTasteWizardProps) {
+  const { data: cmsPage } = fetchPageClient("table", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [step, setStep] = useState<WizardStep>("intro");
   const [answers, setAnswers] = useState<WizardAnswers>({});
   const [result, setResult] = useState<ResultView | null>(null);
@@ -1481,10 +1485,10 @@ export function MasaTasteWizard({
         className={styles.wizardModal}
         role="dialog"
         aria-modal="true"
-        aria-label={t(locale, "wizardTitle")}
+        aria-label={f.masa_taste_wizard_text_6 ?? t(locale, "wizardTitle")}
         onClick={(e) => e.stopPropagation()}
       >
-        <button type="button" className={styles.wizardClose} onClick={onClose} aria-label="Close">
+        <button type="button" className={styles.wizardClose} onClick={onClose} aria-label={f.masa_taste_wizard_button_aria_label_1 ?? 'Close'}>
           <X size={20} />
         </button>
 

@@ -11,6 +11,7 @@ import { OnePageMenu } from "@common/onepageMenu";
 import { getLocalizedAppData } from "@data/getLocalizedAppData";
 import LanguageSwitcher from "@components/common/LanguageSwitcher";
 import SearchOverlay from "@components/search/SearchOverlay";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
 
 const ReservationForm = dynamic(
   () => import("@components/forms/ReservationForm"),
@@ -54,6 +55,8 @@ const SUB_NAV_KEY_MAP = {
 };
 
 const DefaultHeader = memo(() => {
+  const sb = fetchSharedBlock("14ee877234fc264c", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const locale = useLocale();
   const [mobileMenu, setMobileMenu] = useState(false);
   const [openSubMenu, setOpenSubMenu] = useState(false);
@@ -184,12 +187,12 @@ const DefaultHeader = memo(() => {
                   priority
                 />
               </Link>
-            <nav role="navigation" aria-label={t("mainNavigation")} className={`${mobileMenu ? "tst-active" : ""}`}>
+            <nav role="navigation" aria-label={f.text_1 ?? t("mainNavigation")} className={`${mobileMenu ? "tst-active" : ""}`}>
               {mobileMenu && (
                 <button 
                   className="tst-close-menu d-lg-none" 
                   onClick={handleMobileMenuToggle}
-                  aria-label={tc("close")}
+                  aria-label={f.button_label_1 ?? tc("close")}
                 >
                   <i className="fas fa-times" aria-hidden="true"></i>
                 </button>
@@ -259,7 +262,7 @@ const DefaultHeader = memo(() => {
                       <button
                         onClick={handleSearchOpen}
                         className="tst-mobile-search-link"
-                        aria-label={t("searchTitle") || "Search"}
+                        aria-label={f.button_label_2 ?? (t("searchTitle") || "Search")}
                         style={{
                           display: "flex",
                           alignItems: "center",
@@ -277,7 +280,7 @@ const DefaultHeader = memo(() => {
                         }}
                       >
                         <i className="fas fa-search"></i>
-                        {t("searchTitle") || "Search"}
+                        {f.button_label_2 ?? (t("searchTitle") || "Search")}
                       </button>
                     </li>
                   </ul>
@@ -296,12 +299,12 @@ const DefaultHeader = memo(() => {
               <button
                 onClick={handleSearchOpen}
                 className="tst-btn tst-res-btn tst-btn-icon tst-search-btn"
-                aria-label={t("searchTitle") || "Search"}
+                aria-label={f.button_label_2 ?? (t("searchTitle") || "Search")}
               >
                 <span className="tst-icon" aria-hidden="true">
                   <i className="fas fa-search"></i>
                 </span>
-                <span className="sr-only">{t("searchTitle") || "Search"}</span>
+                <span className="sr-only">{f.button_label_2 ?? (t("searchTitle") || "Search")}</span>
               </button>
 
               <a
@@ -313,7 +316,7 @@ const DefaultHeader = memo(() => {
                 data-no-swup
               >
                 <i className="fas fa-calendar-alt" aria-hidden="true" style={{marginRight: '8px', fontSize: '1.1em'}}></i>
-                <span>{tc("reservations")}</span>
+                <span>{f.text_3 ?? tc("reservations")}</span>
               </a>
 
               <a
@@ -323,14 +326,14 @@ const DefaultHeader = memo(() => {
                 }`}
                 aria-controls="reservation-popup"
                 aria-expanded={reservationPopup ? "true" : "false"}
-                aria-label={tc("reservations")}
+                aria-label={f.text_3 ?? tc("reservations")}
                 onClick={handleReservationToggle}
                 data-no-swup
               >
                 <span className="tst-icon" aria-hidden="true">
                   <i className="fas fa-calendar-check"></i>
                 </span>
-                <span className="sr-only">{tc("reservations")}</span>
+                <span className="sr-only">{f.text_3 ?? tc("reservations")}</span>
               </a>
 
               <div className="tst-menu-button-frame">
@@ -338,7 +341,7 @@ const DefaultHeader = memo(() => {
                   className={`tst-menu-btn ${mobileMenu ? "tst-active" : ""}`}
                   onClick={handleMobileMenuToggle}
                   aria-expanded={mobileMenu}
-                  aria-label={t("menu")}
+                  aria-label={f.button_label_5 ?? t("menu")}
                 >
                   <div className="tst-burger">
                     <span></span>
@@ -364,7 +367,7 @@ const DefaultHeader = memo(() => {
 
             <div className="text-center">
               <div className="tst-suptitle tst-suptitle-center"></div>
-              <h4 className="tst-mb-60">{tc("reserveTable")}</h4>
+              <h4 className="tst-mb-60">{f.heading_1 ?? tc("reserveTable")}</h4>
             </div>
 
             {reservationPopup && <ReservationForm />}

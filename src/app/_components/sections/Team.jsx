@@ -2,8 +2,11 @@ import Image from "next/image";
 import { getLocalizedTeamData } from "@data/sections/team/getLocalizedTeamData";
 import { useLocale } from "next-intl";
 import { useMemo } from "react";
+import { fetchPageClient, useFields, readVunoraVisitorId, vunoraLocale } from "../../../lib/vunora";
 
 const TeamSection = ( { items } ) => {
+  const { data: cmsPage } = fetchPageClient("onepage", { locale: vunoraLocale(useLocale()), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const locale = useLocale();
   const localizedData = useMemo(() => getLocalizedTeamData(locale), [locale]);
 
@@ -16,9 +19,9 @@ const TeamSection = ( { items } ) => {
 
                 {/* title */}
                 <div className="text-center">
-                    <div className="tst-suptitle tst-suptitle-center tst-mb-15" dangerouslySetInnerHTML={{__html : localizedData.subtitle}} />
-                    <h3 className="tst-mb-30" dangerouslySetInnerHTML={{__html : localizedData.title}} />
-                    <p className="tst-text tst-mb-60" dangerouslySetInnerHTML={{__html : localizedData.description}} />
+                    <div className="tst-suptitle tst-suptitle-center tst-mb-15" dangerouslySetInnerHTML={f.team_text_1 ?? {__html : localizedData.subtitle}} />
+                    <h3 className="tst-mb-30" dangerouslySetInnerHTML={f.team_heading_1 ?? {__html : localizedData.title}} />
+                    <p className="tst-text tst-mb-60" dangerouslySetInnerHTML={f.team_para_1 ?? {__html : localizedData.description}} />
                 </div>
                 {/* title end */}
 

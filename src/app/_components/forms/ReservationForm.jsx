@@ -6,6 +6,8 @@ import useReservationForm from "./reservation/useReservationForm";
 import MiniCalendar from "./reservation/MiniCalendar";
 import GuestIcons from "./reservation/GuestIcons";
 import formStyles from "./reservation/formStyles";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const stepVariants = {
   enter: (dir) => ({ x: dir > 0 ? 60 : -60, opacity: 0 }),
@@ -14,6 +16,8 @@ const stepVariants = {
 };
 
 const ReservationForm = () => {
+  const sb = fetchSharedBlock("ca4dc896cbae9eb7", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const {
     step, direction, values, errors, submitStatus, isSubmitting, successData,
     termsModalOpen, setTermsModalOpen,
@@ -61,7 +65,7 @@ const ReservationForm = () => {
             </button>
             <button type="button" className="tst-btn tst-btn-2" onClick={resetForm}>{t("newReservation")}</button>
           </div>
-          <p className="rsv-success-phone-note">{t("forChanges")} <a href="tel:+359894766273">+359 89 476 6273</a> · {t("ordersPhoneLabel")} <a href="tel:+359896088804">+359 89 608 8804</a></p>
+          <p className="rsv-success-phone-note">{t("forChanges")} <a href="tel:+359894766273">{f.link_label_1 ?? '+359 89 476 6273'}</a> · {t("ordersPhoneLabel")} <a href="tel:+359896088804">{f.link_label_2 ?? '+359 89 608 8804'}</a></p>
         </motion.div>
         <style jsx>{formStyles}</style>
       </>

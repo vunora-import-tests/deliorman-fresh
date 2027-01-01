@@ -3,11 +3,15 @@
 import Image from "next/image";
 import { useState, useMemo, useCallback, lazy, Suspense, startTransition } from "react";
 import { useTranslations } from "next-intl";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 // Lazy load Lightbox - only load when user clicks (reduces INP)
 const Lightbox = lazy(() => import("yet-another-react-lightbox"));
 
 const DecorationGallery = () => {
+  const { data: cmsPage } = fetchPageClient("catering-services", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const t = useTranslations("components.decorationGallery");
   const [isOpen, setIsOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -57,7 +61,7 @@ const DecorationGallery = () => {
         <div className="text-center tst-mb-40">
           <div className="tst-suptitle tst-suptitle-center tst-mb-15" style={{ color: "#f39c12" }}>
             <i className="fas fa-sparkles" style={{ marginRight: "8px" }}></i>
-            {t("eyebrow")}
+            {f.decoration_gallery_text_1 ?? t("eyebrow")}
           </div>
           <h3
             style={{
@@ -68,9 +72,9 @@ const DecorationGallery = () => {
               fontSize: "32px",
             }}
           >
-            {t("title")}
+            {f.decoration_gallery_heading_1 ?? t("title")}
           </h3>
-          <p className="tst-text tst-text-lg tst-mb-30">{t("description")}</p>
+          <p className="tst-text tst-text-lg tst-mb-30">{f.decoration_gallery_para_1 ?? t("description")}</p>
         </div>
 
         <div
@@ -117,7 +121,7 @@ const DecorationGallery = () => {
                 e.currentTarget.style.boxShadow = "none";
               }}
               onClick={() => handleImageClick(index)}
-              aria-label={`${t("openImageLabel")}: ${image.alt}`}
+              aria-label={`${(f.decoration_gallery_button_label_1 ?? t("openImageLabel"))}: ${image.alt}`}
             >
               {failedImages.has(index) ? (
                 <div

@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import styles from "../../../_styles/scss/ui/QRMenuTool.module.scss";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 // Cap how many codes render at once so a typo (1..1000) can't freeze the page.
 const MAX_BATCH = 50;
@@ -14,13 +16,15 @@ const PAGES = [
   { value: "/feedback", labelKey: "pageFeedback" },
 ];
 
-const LOCALES = [
-  { value: "bg", label: "Български" },
-  { value: "en", label: "English" },
-  { value: "tr", label: "Türkçe" },
-];
 
 const QRMenuTool = ({ tableLimit = 100 }) => {
+  const { data: cmsPage } = fetchPageClient("qr-menu", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
+  const LOCALES = [
+  { value: "bg", label: (f.qr_menu_tool_text_3 ?? 'Български') },
+  { value: "en", label: (f.qr_menu_tool_text_4 ?? 'English') },
+  { value: "tr", label: (f.qr_menu_tool_text_6 ?? 'Türkçe') },
+];
   const t = useTranslations("qrMenu");
 
   const [page, setPage] = useState("/menu");
@@ -94,7 +98,7 @@ const QRMenuTool = ({ tableLimit = 100 }) => {
     <div className={styles.wrapper}>
       <form className={styles.controls} onSubmit={handleGenerate}>
         <div className={styles.field}>
-          <label htmlFor="qr-page">{t("pageLabel")}</label>
+          <label htmlFor="qr-page">{f.qr_menu_tool_text_7 ?? t("pageLabel")}</label>
           <select id="qr-page" value={page} onChange={(e) => setPage(e.target.value)}>
             {PAGES.map((p) => (
               <option key={p.value} value={p.value}>{t(p.labelKey)}</option>
@@ -103,7 +107,7 @@ const QRMenuTool = ({ tableLimit = 100 }) => {
         </div>
 
         <div className={styles.field}>
-          <label htmlFor="qr-locale">{t("localeLabel")}</label>
+          <label htmlFor="qr-locale">{f.qr_menu_tool_text_8 ?? t("localeLabel")}</label>
           <select id="qr-locale" value={locale} onChange={(e) => setLocale(e.target.value)}>
             {LOCALES.map((l) => (
               <option key={l.value} value={l.value}>{l.label}</option>
@@ -118,14 +122,14 @@ const QRMenuTool = ({ tableLimit = 100 }) => {
               checked={!withTables}
               onChange={(e) => setWithTables(!e.target.checked)}
             />
-            <span>{t("noTables")}</span>
+            <span>{f.qr_menu_tool_text_9 ?? t("noTables")}</span>
           </label>
         </div>
 
         {withTables && (
           <>
             <div className={styles.field}>
-              <label htmlFor="qr-from">{t("tableFromLabel")}</label>
+              <label htmlFor="qr-from">{f.qr_menu_tool_text_10 ?? t("tableFromLabel")}</label>
               <input
                 id="qr-from"
                 type="number"
@@ -136,7 +140,7 @@ const QRMenuTool = ({ tableLimit = 100 }) => {
               />
             </div>
             <div className={styles.field}>
-              <label htmlFor="qr-to">{t("tableToLabel")}</label>
+              <label htmlFor="qr-to">{f.qr_menu_tool_text_11 ?? t("tableToLabel")}</label>
               <input
                 id="qr-to"
                 type="number"
@@ -150,13 +154,13 @@ const QRMenuTool = ({ tableLimit = 100 }) => {
         )}
 
         <div className={styles.actions}>
-          <button type="submit" className={styles.primaryButton}>{t("generate")}</button>
+          <button type="submit" className={styles.primaryButton}>{f.qr_menu_tool_button_label_1 ?? t("generate")}</button>
           <button
             type="button"
             className={styles.secondaryButton}
             onClick={() => window.print()}
           >
-            {t("print")}
+            {f.qr_menu_tool_button_label_2 ?? t("print")}
           </button>
         </div>
       </form>
@@ -168,20 +172,20 @@ const QRMenuTool = ({ tableLimit = 100 }) => {
         {items.map((item) => (
           <figure key={`${item.page}-${item.locale}-${item.table ?? "none"}`} className={styles.card}>
             <figcaption className={styles.cardHeader}>
-              <span className={styles.cardBrand}>Делиорман</span>
+              <span className={styles.cardBrand}>{f.qr_menu_tool_text_12 ?? 'Делиорман'}</span>
               {item.table ? (
-                <span className={styles.cardTable}>{t("tableLabel")} {item.table}</span>
+                <span className={styles.cardTable}>{f.qr_menu_tool_text_13 ?? t("tableLabel")} {item.table}</span>
               ) : null}
             </figcaption>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={qrUrl(item)} alt={item.table ? `${t("tableLabel")} ${item.table}` : t("title")} loading="lazy" />
-            <p className={styles.cardHint}>{t("scanHint")}</p>
+            <img src={qrUrl(item)} alt={item.table ? `${(f.qr_menu_tool_text_14 ?? t("tableLabel"))} ${item.table}` : (f.qr_menu_tool_text_15 ?? t("title"))} loading="lazy" />
+            <p className={styles.cardHint}>{f.qr_menu_tool_para_1 ?? t("scanHint")}</p>
             <button
               type="button"
               className={styles.downloadButton}
               onClick={() => handleDownload(item)}
             >
-              {t("download")}
+              {f.qr_menu_tool_button_label_3 ?? t("download")}
             </button>
           </figure>
         ))}

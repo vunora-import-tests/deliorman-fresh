@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/src/i18n/navigation";
 import { getOrdersPhoneHref, getReservationsPhoneHref } from "@library/siteContact";
 import styles from "./MobileBottomNav.module.scss";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 // The bottom-nav call button dials the orders line so guests can place
 // food/takeaway orders directly. Reservations stay on the contact page.
@@ -11,6 +13,8 @@ const ordersPhoneHref = getOrdersPhoneHref();
 const reservationsPhoneHref = getReservationsPhoneHref();
 
 export default function MobileBottomNav() {
+  const sb = fetchSharedBlock("0798578ef92563ff", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const tNav = useTranslations("nav");
   const tCommon = useTranslations("common");
   const pathname = usePathname();
@@ -18,37 +22,37 @@ export default function MobileBottomNav() {
     {
       href: "/",
       icon: "fas fa-home",
-      label: tNav("home"),
+      label: (f.text_1 ?? tNav("home")),
       matchExact: true,
     },
     {
       href: "/menu",
       icon: "fas fa-utensils",
-      label: tNav("menu"),
+      label: (f.text_2 ?? tNav("menu")),
     },
     {
       href: "/reservation",
       icon: "fas fa-calendar-check",
-      label: tNav("reservation"),
+      label: (f.text_3 ?? tNav("reservation")),
     },
     {
       href: ordersPhoneHref,
       icon: "fas fa-phone",
-      label: tNav("call"),
+      label: (f.text_4 ?? tNav("call")),
       isExternal: true,
       className: "phone",
     },
     {
       href: "/gallery",
       icon: "fas fa-images",
-      label: tNav("gallery"),
+      label: (f.text_5 ?? tNav("gallery")),
     },
   ];
 
   const cleanPath = pathname || "/";
 
   return (
-    <nav className={styles.wrapper} aria-label={tCommon("mobileNavigation")}>
+    <nav className={styles.wrapper} aria-label={f.text_6 ?? tCommon("mobileNavigation")}>
       <ul className={styles.nav}>
         {navItems.map(({ href, icon, label, matchExact, isExternal, className }) => {
           const isActive = matchExact

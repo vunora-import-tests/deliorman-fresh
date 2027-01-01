@@ -3,14 +3,18 @@
 import MenuItem from "@components/menu/MenuItem";
 import { useTranslations } from "next-intl";
 import styles from "./MenuSearch.module.scss";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 export default function MenuSearch({ items, query }) {
+  const { data: cmsPage } = fetchPageClient("search", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const t = useTranslations("searchPage");
 
   if (!query) {
     return (
       <div className="text-center tst-p-60-60">
-        <h5>{t("enterKeyword") || "Please enter a keyword to search."}</h5>
+        <h5>{f.menu_search_heading_1 ?? (t("enterKeyword") || "Please enter a keyword to search.")}</h5>
       </div>
     );
   }
@@ -19,7 +23,7 @@ export default function MenuSearch({ items, query }) {
     return (
       <div className="text-center tst-p-60-60">
         <i className={`fas fa-search ${styles.noResultsIcon}`}></i>
-        <h5>{t("noResults") || "No items found."}</h5>
+        <h5>{f.menu_search_heading_2 ?? (t("noResults") || "No items found.")}</h5>
       </div>
     );
   }

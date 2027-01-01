@@ -4,6 +4,8 @@ import { X } from "lucide-react";
 import { MENU_IMAGES_ENABLED } from "./masaConstants";
 import { t } from "./masaTranslations";
 import type { Locale, MasaStyles } from "./masaTypes";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
+import { useLocale } from "next-intl";
 
 interface MasaDrawerProps {
   locale: Locale;
@@ -16,11 +18,6 @@ interface MasaDrawerProps {
   onShowImagesChange: (show: boolean) => void;
 }
 
-const LOCALES: { code: Locale; label: string }[] = [
-  { code: "bg", label: "Български" },
-  { code: "tr", label: "Türkçe" },
-  { code: "en", label: "English" },
-];
 
 export function MasaDrawer({
   locale,
@@ -32,6 +29,13 @@ export function MasaDrawer({
   showImages,
   onShowImagesChange,
 }: MasaDrawerProps) {
+  const { data: cmsPage } = fetchPageClient("table", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
+  const LOCALES: { code: Locale; label: string }[] = [
+  { code: "bg", label: (f.masa_drawer_text_4 ?? 'Български') },
+  { code: "tr", label: (f.masa_drawer_text_5 ?? 'Türkçe') },
+  { code: "en", label: (f.masa_drawer_text_6 ?? 'English') },
+];
   // Lock body scroll while the drawer is open.
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -47,7 +51,7 @@ export function MasaDrawer({
         className={styles.drawer}
         role="dialog"
         aria-modal="true"
-        aria-label={t(locale, "settings")}
+        aria-label={f.masa_drawer_text_7 ?? t(locale, "settings")}
         onClick={(event) => event.stopPropagation()}
       >
         <div className={styles.drawerHead}>
@@ -56,7 +60,7 @@ export function MasaDrawer({
             type="button"
             className={styles.drawerClose}
             onClick={onClose}
-            aria-label={t(locale, "closeMenu")}
+            aria-label={f.masa_drawer_button_label_1 ?? t(locale, "closeMenu")}
           >
             <X size={20} aria-hidden="true" />
           </button>

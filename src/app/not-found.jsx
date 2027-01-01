@@ -2,8 +2,11 @@ import { getLocale } from "next-intl/server";
 
 import { Link } from "@/src/i18n/navigation";
 import { getLocaleSurfaceCopy } from "@/src/app/[locale]/(pages)/pageCopy";
+import { fetchSharedBlockServer, readSharedFields, vunoraLocale } from "../lib/vunora";
 
 export default async function NotFound() {
+  const sb = await fetchSharedBlockServer("1efd8fb9f0c75881", { visitorId: null, currentPath: "", locale: vunoraLocale(await getLocale()) });
+  const f = readSharedFields(sb.data);
   const locale = await getLocale();
   const copy = getLocaleSurfaceCopy("notFound", locale);
 
@@ -28,7 +31,7 @@ export default async function NotFound() {
         }}
       >
         <p style={{ margin: 0, fontSize: "0.95rem", letterSpacing: "0.12em", textTransform: "uppercase", opacity: 0.7 }}>
-          404
+          {f.para_1 ?? '404'}
         </p>
         <h1 style={{ margin: "1rem 0", fontSize: "clamp(2rem, 5vw, 3.5rem)" }}>
           {copy.title}

@@ -5,8 +5,12 @@ import { SliderProps } from "@common/sliderProps";
 import { Swiper, SwiperSlide } from "swiper/react";
 import MenuItem from "@components/menu/MenuItem2";
 import styles from "./MenuFiltered.module.scss";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const MenuFiltered = ({ heading = 0, categories }) => {
+  const { data: cmsPage } = fetchPageClient("menu-2", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [activeCategory, setActiveCategory] = useState(0);
   const [isScrolling, setIsScrolling] = useState(false);
   const swiperRef = useRef(null);
@@ -90,7 +94,7 @@ const MenuFiltered = ({ heading = 0, categories }) => {
                 </div>
               </div>
               <p className="tst-text tst-mb-15" style={{ textAlign: 'center', fontSize: '14px', opacity: 0.7 }}>
-                Плъзни за да разгледаш категориите
+                {f.menu_filtered2_para_1 ?? 'Плъзни за да разгледаш категориите'}
               </p>
               <div className="tst-spacer tst-spacer-only-bottom-space"></div>
             </div>

@@ -10,8 +10,11 @@ import { getLocale } from "next-intl/server";
 import { Link } from "@/src/i18n/navigation";
 import styles from "./not-found.module.css";
 import { getLocaleSurfaceCopy } from "./pageCopy";
+import { fetchSharedBlockServer, readSharedFields, vunoraLocale } from "../../../lib/vunora";
 
 export default async function NotFound() {
+  const sb = await fetchSharedBlockServer("04c486db19c8adcc", { visitorId: null, currentPath: "", locale: vunoraLocale(await getLocale()) });
+  const f = readSharedFields(sb.data);
   const locale = await getLocale();
   const copy = getLocaleSurfaceCopy("notFound", locale);
 
@@ -19,7 +22,7 @@ export default async function NotFound() {
     <div className={styles.container}>
       <div className={styles.content}>
         {/* 404 Number */}
-        <div className={styles.number}>404</div>
+        <div className={styles.number}>{f.text_1 ?? '404'}</div>
 
         {/* Message */}
         <h1 className={styles.title}>{copy.title}</h1>

@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import styles from "../../../_styles/scss/ui/AIAssistant.module.scss";
+import { fetchSharedBlock, useSharedFields } from "../../../../lib/vunora";
 
 const MAX_MESSAGE_CHARS = 500;
 // Must stay in lockstep with MAX_HISTORY_MESSAGES/MAX_HISTORY_CHARS in
@@ -13,6 +14,8 @@ const MAX_HISTORY_MESSAGES = 6;
 const MAX_HISTORY_CHARS = 500;
 
 export const AIAssistantModal = ({ isOpen, onClose, table = null }) => {
+  const sb = fetchSharedBlock("d6eb66329180f41f", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const t = useTranslations("aiAssistant");
   const locale = useLocale();
 
@@ -216,8 +219,8 @@ export const AIAssistantModal = ({ isOpen, onClose, table = null }) => {
                 </svg>
               </div>
               <div className={styles.headerText}>
-                <h3 id="ai-assistant-title">{t("modalTitle")}</h3>
-                <p>{t("modalSubtitle")}</p>
+                <h3 id="ai-assistant-title">{f.heading_1 ?? t("modalTitle")}</h3>
+                <p>{f.para_1 ?? t("modalSubtitle")}</p>
               </div>
               {table ? (
                 <span className={styles.tableBadge}>{t("tableBadge", { table })}</span>
@@ -226,7 +229,7 @@ export const AIAssistantModal = ({ isOpen, onClose, table = null }) => {
                 type="button"
                 className={styles.closeButton}
                 onClick={onClose}
-                aria-label={t("close")}
+                aria-label={f.button_label_1 ?? t("close")}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="18" y1="6" x2="6" y2="18" />
@@ -237,7 +240,7 @@ export const AIAssistantModal = ({ isOpen, onClose, table = null }) => {
 
             <div className={styles.messages} aria-live="polite">
               <div className={`${styles.bubble} ${styles.assistant}`}>
-                {t("welcome")}
+                {f.text_1 ?? t("welcome")}
               </div>
 
               {messages.map((message, index) => (
@@ -247,7 +250,7 @@ export const AIAssistantModal = ({ isOpen, onClose, table = null }) => {
                 >
                   {message.content ||
                     (message.streaming ? (
-                      <span className={styles.typing} aria-label={t("thinking")}>
+                      <span className={styles.typing} aria-label={f.text_2 ?? t("thinking")}>
                         <span />
                         <span />
                         <span />
@@ -280,16 +283,16 @@ export const AIAssistantModal = ({ isOpen, onClose, table = null }) => {
                 rows={1}
                 value={input}
                 maxLength={MAX_MESSAGE_CHARS}
-                placeholder={t("inputPlaceholder")}
+                placeholder={f.text_3 ?? t("inputPlaceholder")}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                aria-label={t("inputPlaceholder")}
+                aria-label={f.text_3 ?? t("inputPlaceholder")}
               />
               <button
                 type="submit"
                 className={styles.sendButton}
                 disabled={isStreaming || !input.trim()}
-                aria-label={t("send")}
+                aria-label={f.button_label_2 ?? t("send")}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="22" y1="2" x2="11" y2="13" />
@@ -298,7 +301,7 @@ export const AIAssistantModal = ({ isOpen, onClose, table = null }) => {
               </button>
             </form>
 
-            <p className={styles.disclaimer}>{t("disclaimer")}</p>
+            <p className={styles.disclaimer}>{f.para_2 ?? t("disclaimer")}</p>
           </motion.div>
         </motion.div>
       )}

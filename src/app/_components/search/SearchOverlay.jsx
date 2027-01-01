@@ -3,8 +3,12 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/src/i18n/navigation";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 export default function SearchOverlay({ isOpen, onClose }) {
+  const sb = fetchSharedBlock("dfa2798e7f956898", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const t = useTranslations("searchPage");
   const [query, setQuery] = useState("");
   const [menu, setMenu] = useState([]);
@@ -91,10 +95,10 @@ export default function SearchOverlay({ isOpen, onClose }) {
             value={query}
             onChange={handleChange}
             onKeyDown={handleKeyDown}
-            placeholder={t("inputPlaceholder")}
+            placeholder={f.text_1 ?? t("inputPlaceholder")}
             className="tst-search-overlay__input"
           />
-          <button onClick={onClose} className="tst-search-overlay__close" aria-label={t("closeLabel") || "Close"}>
+          <button onClick={onClose} className="tst-search-overlay__close" aria-label={f.button_label_1 ?? (t("closeLabel") || "Close")}>
             <i className="fas fa-times"></i>
           </button>
         </div>
@@ -111,7 +115,7 @@ export default function SearchOverlay({ isOpen, onClose }) {
                   <div className="tst-search-overlay__section">
                     <div className="tst-search-overlay__section-label">
                       <i className="fas fa-file-alt" style={{ marginRight: "8px", verticalAlign: "middle", display: "inline-flex", alignItems: "center" }}></i>
-                      {t("pagesSection") || "Pages"}
+                      {f.text_2 ?? (t("pagesSection") || "Pages")}
                     </div>
                     {pages.map((item, idx) => (
                       <Link
@@ -133,7 +137,7 @@ export default function SearchOverlay({ isOpen, onClose }) {
                   <div className="tst-search-overlay__section">
                     <div className="tst-search-overlay__section-label">
                       <i className="fas fa-star" style={{ marginRight: "8px", verticalAlign: "middle", display: "inline-flex", alignItems: "center" }}></i>
-                      {t("specialtiesSection") || "Specialties"}
+                      {f.text_3 ?? (t("specialtiesSection") || "Specialties")}
                     </div>
                     {specialties.map((item, idx) => (
                       <Link
@@ -155,7 +159,7 @@ export default function SearchOverlay({ isOpen, onClose }) {
                   <div className="tst-search-overlay__section">
                     <div className="tst-search-overlay__section-label">
                       <i className="fas fa-utensils" style={{ marginRight: "8px", verticalAlign: "middle", display: "inline-flex", alignItems: "center" }}></i>
-                      {t("menuSection") || "Menu"}
+                      {f.text_4 ?? (t("menuSection") || "Menu")}
                     </div>
                     {menu.map((item, idx) => (
                       <Link
@@ -184,14 +188,14 @@ export default function SearchOverlay({ isOpen, onClose }) {
                   className="tst-search-overlay__view-all"
                   onClick={onClose}
                 >
-                  {t("viewAllResults") || "View all results"}
+                  {f.text_5 ?? (t("viewAllResults") || "View all results")}
                   <i className="fas fa-arrow-right" style={{ marginLeft: "8px", verticalAlign: "middle", display: "inline-flex", alignItems: "center" }}></i>
                 </Link>
               </>
             ) : (
               <div className="tst-search-overlay__no-results">
                 <i className="fas fa-search" style={{ fontSize: "24px", color: "#767676", marginBottom: "12px", display: "block" }}></i>
-                <p>{t("noResults") || "No results found"}</p>
+                <p>{f.para_1 ?? (t("noResults") || "No results found")}</p>
               </div>
             )}
           </div>

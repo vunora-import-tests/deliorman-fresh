@@ -5,16 +5,19 @@ import { useLocale, useTranslations } from "next-intl";
 import { getPathname, usePathname } from "@/src/i18n/navigation";
 import { routing } from "@/src/i18n/routing";
 import styles from "./LanguageSwitcher.module.scss";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
 
-const localeConfig = {
-  bg: { flag: "🇧🇬", label: "BG", name: "Български" },
-  en: { flag: "🇬🇧", label: "EN", name: "English" },
-  tr: { flag: "🇹🇷", label: "TR", name: "Türkçe" },
-};
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 export default function LanguageSwitcher({ className = "" }) {
+  const sb = fetchSharedBlock("ccbcee8406123a68", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
+  const localeConfig = {
+  bg: { flag: "🇧🇬", label: (f.text_1 ?? 'BG'), name: (f.list_src_app_components_common_language_switcher_locale_config_bg_name_1 ?? 'Български') },
+  en: { flag: "🇬🇧", label: (f.text_1 ?? 'EN'), name: (f.list_src_app_components_common_language_switcher_locale_config_en_name_1 ?? 'English') },
+  tr: { flag: "🇹🇷", label: (f.text_1 ?? 'TR'), name: (f.list_src_app_components_common_language_switcher_locale_config_tr_name_1 ?? 'Türkçe') },
+};
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
   const buttonRef = useRef(null);
@@ -81,7 +84,7 @@ export default function LanguageSwitcher({ className = "" }) {
         className={styles.trigger}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        aria-label={t("label")}
+        aria-label={f.button_label_1 ?? t("label")}
       >
         <svg
           width="20"
@@ -113,7 +116,7 @@ export default function LanguageSwitcher({ className = "" }) {
       {isOpen && (
         <ul
           role="listbox"
-          aria-label={t("label")}
+          aria-label={f.button_label_1 ?? t("label")}
           className={styles.dropdown}
         >
           {routing.locales.map((loc) => {

@@ -8,8 +8,11 @@ import { getLocalizedAppData } from "@data/getLocalizedAppData";
 import GoogleReviewsBadge from "@components/common/GoogleReviewsBadge";
 import { useMemo } from "react";
 import { getOrdersPhoneDisplay, getOrdersPhoneHref, getReservationsPhoneDisplay, getReservationsPhoneHref } from "@library/siteContact";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
 
 const DefaultFooter = () => {
+  const sb = fetchSharedBlock("671a362fc7a7208a", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const locale = useLocale();
   const t = useTranslations("footer");
   const localizedAppData = useMemo(() => getLocalizedAppData(locale), [locale]);
@@ -62,19 +65,19 @@ const DefaultFooter = () => {
                             <h5 className="tst-mb-30 tst-text-shadow">{localizedAppData.footer.contact.title || t("contactTitle")}</h5>
                             <ul className="tst-footer-contact tst-text-shadow tst-mb-30">
                                 <li>
-                                  <span className="tst-label">{t("ordersPhoneLabel")} :</span>
+                                  <span className="tst-label">{f.text_3 ?? t("ordersPhoneLabel")} :</span>
                                   <span className="tst-text">
                                     <a href={ordersPhoneHref} className="tst-color tst-anima-link">{ordersPhoneDisplay}</a>
                                   </span>
                                 </li>
                                 <li>
-                                  <span className="tst-label">{t("reservationsPhoneLabel")} :</span>
+                                  <span className="tst-label">{f.text_4 ?? t("reservationsPhoneLabel")} :</span>
                                   <span className="tst-text">
                                     <a href={reservationsPhoneHref} className="tst-color tst-anima-link">{reservationsPhoneDisplay}</a>
                                   </span>
                                 </li>
-                                <li><span className="tst-label">{t("emailLabel")} :</span><span className="tst-text">{t("emailValue")}</span></li>
-                                <li><span className="tst-label">{t("addressLabel")} :</span><span className="tst-text">{t("addressValue")}</span></li>
+                                <li><span className="tst-label">{f.text_5 ?? t("emailLabel")} :</span><span className="tst-text">{f.text_6 ?? t("emailValue")}</span></li>
+                                <li><span className="tst-label">{f.text_7 ?? t("addressLabel")} :</span><span className="tst-text">{f.text_8 ?? t("addressValue")}</span></li>
                             </ul>
                             <Link href={localizedAppData.footer.contact.button.link} className="tst-label tst-color tst-anima-link">{localizedAppData.footer.contact.button.label || t("reserveTable")}</Link>
                         </div>
@@ -113,7 +116,7 @@ const DefaultFooter = () => {
                         ))}
                       </div>
                     )}
-                    <a href="#tst-app" className="tst-label tst-color tst-anchor-scroll" onClick={ (e) => scrollToTop(e) }>{t("toTop")}</a>
+                    <a href="#tst-app" className="tst-label tst-color tst-anchor-scroll" onClick={ (e) => scrollToTop(e) }>{f.link_label_2 ?? t("toTop")}</a>
                 </div>
             </div>
         </footer>
