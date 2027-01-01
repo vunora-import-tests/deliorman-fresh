@@ -4,8 +4,12 @@ import Image from "next/image";
 import { memo, useState, useCallback, useMemo } from "react";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const MenuItem2 = memo(function MenuItem2({ item }) {
+  const { data: cmsPage } = fetchPageClient("menu-2", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [img, setImg] = useState(false);
   const slides = useMemo(() => [{ src: item.image, alt: item.title }], [item.image, item.title]);
 
@@ -33,7 +37,7 @@ const MenuItem2 = memo(function MenuItem2({ item }) {
           </div>
           <div className="tst-menu-book-bottom">
             <div className="tst-menu-book-price">
-              <div className="tst-price"><span className="tst-symbol">€</span>{Number(item.price).toFixed(2)}</div>
+              <div className="tst-price"><span className="tst-symbol">{f.menu_item2_text_1 ?? '€'}</span>{Number(item.price).toFixed(2)}</div>
               <div className="tst-weight">{item.amount}</div>
             </div>
           </div>

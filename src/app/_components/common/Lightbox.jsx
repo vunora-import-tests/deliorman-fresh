@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import styles from './Lightbox.module.scss';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../../lib/vunora';
+import { useLocale } from 'next-intl';
 
 export default function Lightbox({
   src,
@@ -16,6 +18,8 @@ export default function Lightbox({
   counter,
   dialogAriaLabel,
 }) {
+  const { data: cmsPage } = fetchPageClient('gallery', { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const t = useTranslations('components.lightbox');
   const closeButtonRef = useRef(null);
   const previouslyFocusedRef = useRef(null);
@@ -63,14 +67,14 @@ export default function Lightbox({
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-label={dialogAriaLabel ?? t('viewImage')}
+            aria-label={dialogAriaLabel ?? (f.lightbox_text_1 ?? t('viewImage'))}
           >
             <button
               type="button"
               ref={closeButtonRef}
               className={styles.close}
               onClick={onClose}
-              aria-label={t('closeImage')}
+              aria-label={f.lightbox_button_label_1 ?? t('closeImage')}
             >
               ×
             </button>
@@ -80,7 +84,7 @@ export default function Lightbox({
                 type="button"
                 className={`${styles.navBtn} ${styles.prev}`}
                 onClick={onPrev}
-                aria-label={t('showPrevious')}
+                aria-label={f.lightbox_button_label_2 ?? t('showPrevious')}
               >
                 ‹
               </button>
@@ -88,7 +92,7 @@ export default function Lightbox({
 
             <Image
               src={src}
-              alt={alt || t('enlargedImage')}
+              alt={alt || (f.lightbox_text_2 ?? t('enlargedImage'))}
               width={1200}
               height={800}
               className={styles.image}
@@ -101,7 +105,7 @@ export default function Lightbox({
                 type="button"
                 className={`${styles.navBtn} ${styles.next}`}
                 onClick={onNext}
-                aria-label={t('showNext')}
+                aria-label={f.lightbox_button_label_3 ?? t('showNext')}
               >
                 ›
               </button>

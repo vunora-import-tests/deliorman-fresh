@@ -3,8 +3,12 @@
 import Data from "@data/testimonials.json";
 import { useTranslations } from "next-intl";
 import styles from "./GoogleReviewsBadge.module.scss";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const GoogleReviewsBadge = () => {
+  const sb = fetchSharedBlock("3f25051b4cff3c2a", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const { rating, totalReviews, url } = Data.google;
   const t = useTranslations("googleReviews");
 
@@ -17,7 +21,7 @@ const GoogleReviewsBadge = () => {
       target="_blank"
       rel="noopener noreferrer"
       className={styles.badge}
-      title={t("title")}
+      title={f.link_label_1 ?? t("title")}
     >
       <i className={`fab fa-google ${styles.googleIcon}`}></i>
       <div className={styles.info}>

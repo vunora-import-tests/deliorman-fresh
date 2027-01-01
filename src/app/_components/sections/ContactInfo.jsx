@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/src/i18n/navigation";
 import { getOrdersPhoneDisplay, getOrdersPhoneHref, getReservationsPhoneDisplay, getReservationsPhoneHref } from "@library/siteContact";
+import { fetchSharedBlockServer, readSharedFields } from "../../../lib/vunora";
 
 const CONTACT_INFO_ICONS = [
   "fas fa-phone",
@@ -10,6 +11,8 @@ const CONTACT_INFO_ICONS = [
 ];
 
 const ContactInfoSection = async () => {
+  const sb = await fetchSharedBlockServer("978b98a7d371d498");
+  const f = readSharedFields(sb.data);
   const t = await getTranslations("contact");
   const ordersPhoneDisplay = getOrdersPhoneDisplay();
   const ordersPhoneHref = getOrdersPhoneHref();
@@ -48,7 +51,7 @@ const ContactInfoSection = async () => {
       content: (
         <>
           <a href="mailto:restaurantdeliorman@gmail.com">
-            restaurantdeliorman@gmail.com
+            {f.link_label_1 ?? 'restaurantdeliorman@gmail.com'}
           </a>
           <br />
           <span style={{ fontSize: "14px", color: "#595959" }}>

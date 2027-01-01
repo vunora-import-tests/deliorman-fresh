@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { AIAssistantModal } from "./AIAssistantModal";
 import styles from "../../../_styles/scss/ui/AIAssistant.module.scss";
+import { fetchSharedBlock, useSharedFields } from "../../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const parseTable = (value) => {
   const table = Number(value);
@@ -18,6 +20,8 @@ const parseTable = (value) => {
  * Read client-side so the menu page itself stays statically rendered.
  */
 const MenuAIAssistantInner = () => {
+  const sb = fetchSharedBlock("ecf71f017bcd1a69", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const [isOpen, setIsOpen] = useState(false);
   const t = useTranslations("aiAssistant");
   const searchParams = useSearchParams();
@@ -38,10 +42,10 @@ const MenuAIAssistantInner = () => {
           </svg>
         </span>
         <span className={styles.triggerText}>
-          <span className={styles.triggerTitle}>{t("triggerTitle")}</span>
-          <span className={styles.triggerSubtitle}>{t("triggerSubtitle")}</span>
+          <span className={styles.triggerTitle}>{f.text_1 ?? t("triggerTitle")}</span>
+          <span className={styles.triggerSubtitle}>{f.text_2 ?? t("triggerSubtitle")}</span>
         </span>
-        <span className={styles.triggerCta}>{t("triggerCta")}</span>
+        <span className={styles.triggerCta}>{f.text_3 ?? t("triggerCta")}</span>
       </button>
 
       <AIAssistantModal
@@ -54,10 +58,12 @@ const MenuAIAssistantInner = () => {
 };
 
 // useSearchParams requires a Suspense boundary during static prerendering.
-const MenuAIAssistant = () => (
+const MenuAIAssistant = () => {
+  return (
   <Suspense fallback={null}>
     <MenuAIAssistantInner />
   </Suspense>
-);
+)
+};
 
 export default MenuAIAssistant;

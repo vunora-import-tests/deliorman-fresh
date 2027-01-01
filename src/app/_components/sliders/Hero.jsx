@@ -10,8 +10,11 @@ import { Link } from "@/src/i18n/navigation";
 import { useTranslations, useLocale } from "next-intl";
 
 import { ScrollAnimation } from "@common/scrollAnims";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
 
 const HeroSlider = () => {
+  const sb = fetchSharedBlock("5be4641bea684b20", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const locale = useLocale();
   const tMenu = useTranslations("menu");
   
@@ -51,7 +54,7 @@ const HeroSlider = () => {
               <div className="tst-cover-frame">
                 <Image
                   src={item.image?.url || "/img/banners/hero-bg.webp"}
-                  alt={item.image?.alt || "Hero background"}
+                  alt={item.image?.alt || (f.text_1 ?? 'Hero background')}
                   fill
                   priority={key === 0}
                   quality={90}
@@ -86,8 +89,8 @@ const HeroSlider = () => {
             <div className="tst-main-pagination" suppressHydrationWarning></div>
 
             <div className="tst-main-slider-nav" suppressHydrationWarning>
-              <button type="button" className="tst-slider-btn tst-main-prev" aria-label="Previous slide" style={{ background: 'none', border: 'none', padding: '12px', minWidth: '44px', minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><i className="fas fa-arrow-left"></i></button>
-              <button type="button" className="tst-slider-btn tst-main-next" aria-label="Next slide" style={{ background: 'none', border: 'none', padding: '12px', minWidth: '44px', minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><i className="fas fa-arrow-right"></i></button>
+              <button type="button" className="tst-slider-btn tst-main-prev" aria-label={f.button_aria_label_1 ?? 'Previous slide'} style={{ background: 'none', border: 'none', padding: '12px', minWidth: '44px', minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><i className="fas fa-arrow-left"></i></button>
+              <button type="button" className="tst-slider-btn tst-main-next" aria-label={f.button_aria_label_2 ?? 'Next slide'} style={{ background: 'none', border: 'none', padding: '12px', minWidth: '44px', minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><i className="fas fa-arrow-right"></i></button>
             </div>
 
           </div>

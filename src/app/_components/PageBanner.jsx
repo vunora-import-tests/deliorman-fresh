@@ -9,8 +9,12 @@ import { useTranslations } from "next-intl";
 
 import { ScrollAnimation } from "@common/scrollAnims";
 import { mapboxInit } from "@common/mapboxInit";
+import { fetchSharedBlock, useSharedFields } from "../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const PageBanner = ({ pageTitle, pageSubTitle = false, description, breadTitle, showMap = 0 }) => {
+  const sb = fetchSharedBlock("b8791ba7a8a9ec5e", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const asPath = usePathname();
   const searchParams = useSearchParams();
   const tn = useTranslations("nav");
@@ -66,7 +70,7 @@ const PageBanner = ({ pageTitle, pageSubTitle = false, description, breadTitle, 
         <div className="tst-cover-frame">
           <Image
             src="/img/outdoor_footage/IMG_9339.webp"
-            alt={tc("bannerImageAlt")}
+            alt={f.text_1 ?? tc("bannerImageAlt")}
             fill
             priority
             sizes="100vw"
@@ -85,10 +89,10 @@ const PageBanner = ({ pageTitle, pageSubTitle = false, description, breadTitle, 
                 <h1 className="tst-white-2 tst-text-shadow tst-mb-30" dangerouslySetInnerHTML={{__html : resolvedPageTitle}} />
                 <div className="tst-text tst-text-shadow tst-text-lg tst-white-2 tst-mb-30" dangerouslySetInnerHTML={{__html : description}} />
                 <ul className="tst-breadcrumbs">
-                    <li><Link href="/" className="tst-anima-link">{tn("home")}</Link></li>
+                    <li><Link href="/" className="tst-anima-link">{f.text_2 ?? tn("home")}</Link></li>
                     {asPath.indexOf('/blog/') != -1 && asPath.indexOf('/blog/page/') == -1 &&
                     <li>
-                      <Link href="/blog">{tn("blog")}</Link>
+                      <Link href="/blog">{f.text_3 ?? tn("blog")}</Link>
                     </li>
                     }
                     <li className="tst-active"><a dangerouslySetInnerHTML={{__html : clearBreadTitle}} /></li>

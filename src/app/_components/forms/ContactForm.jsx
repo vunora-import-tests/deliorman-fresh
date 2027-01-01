@@ -4,8 +4,12 @@ import { Formik } from "formik";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/src/i18n/navigation";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const ContactForm = () => {
+  const sb = fetchSharedBlock("f1b14a7dcf108c65", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const t = useTranslations("contact");
   const [submitStatus, setSubmitStatus] = useState({ type: "", message: "" });
   const getFieldLabel = (key) => t(key).replace(/\s*\*$/, "");
@@ -133,7 +137,7 @@ const ContactForm = () => {
                 <input
                   id="contact-first-name"
                   type="text"
-                  placeholder={t("firstName")}
+                  placeholder={f.text_1 ?? t("firstName")}
                   name="first_name"
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -163,7 +167,7 @@ const ContactForm = () => {
                 <input
                   id="contact-last-name"
                   type="text"
-                  placeholder={t("lastName")}
+                  placeholder={f.text_2 ?? t("lastName")}
                   name="last_name"
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -193,7 +197,7 @@ const ContactForm = () => {
                 <input
                   id="contact-phone"
                   type="tel"
-                  placeholder={t("phone")}
+                  placeholder={f.text_3 ?? t("phone")}
                   name="phone"
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -219,7 +223,7 @@ const ContactForm = () => {
                 <input
                   id="contact-email"
                   type="email"
-                  placeholder={t("email")}
+                  placeholder={f.text_4 ?? t("email")}
                   name="email"
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -244,7 +248,7 @@ const ContactForm = () => {
               <div className="col-lg-12">
                 <textarea
                   id="contact-message"
-                  placeholder={t("message")}
+                  placeholder={f.text_5 ?? t("message")}
                   name="message"
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -290,12 +294,12 @@ const ContactForm = () => {
                   }
                 />
                 <span>
-                  {t("privacyConsent")}{" "}
+                  {f.text_6 ?? t("privacyConsent")}{" "}
                   <Link href="/terms" className="tst-color tst-anima-link">
-                    {t("termsLink")}
+                    {f.text_7 ?? t("termsLink")}
                   </Link>
                   <span> </span>
-                  {t("privacyInfo")}
+                  {f.text_8 ?? t("privacyInfo")}
                 </span>
               </label>
               {errors.privacy_consent && touched.privacy_consent && (
@@ -315,7 +319,7 @@ const ContactForm = () => {
               disabled={isSubmitting}
               style={{ marginLeft: "auto", marginRight: "auto" }}
             >
-              <span>{isSubmitting ? t("submitting") : t("submit")}</span>
+              <span>{isSubmitting ? (f.text_9 ?? t("submitting")) : (f.text_10 ?? t("submit"))}</span>
             </button>
 
             {submitStatus.message && (

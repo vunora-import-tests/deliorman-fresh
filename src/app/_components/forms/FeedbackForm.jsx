@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, startTransition, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import styles from "../../_styles/scss/ui/FeedbackForm.module.scss";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const STAR_VALUES = [1, 2, 3, 4, 5];
 
@@ -23,6 +25,8 @@ const CATEGORIES = [
 ];
 
 export const FeedbackForm = ({ onSuccess, onClose }) => {
+  const sb = fetchSharedBlock("8c72f7025bf08c1e", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const t = useTranslations("feedback");
 
   const validateMessage = (message) => {
@@ -186,7 +190,7 @@ export const FeedbackForm = ({ onSuccess, onClose }) => {
         aria-hidden="true"
       />
       <div className={styles.categorySection}>
-        <label className={styles.fieldLabel}>{t("categoryLabel")}</label>
+        <label className={styles.fieldLabel}>{f.text_5 ?? t("categoryLabel")}</label>
         <div className={styles.pillsRow}>
           {CATEGORIES.map((cat) => (
             <button
@@ -204,7 +208,7 @@ export const FeedbackForm = ({ onSuccess, onClose }) => {
       </div>
 
       <div className={styles.ratingSection}>
-        <label className={styles.fieldLabel}>{t("ratingLabel")}</label>
+        <label className={styles.fieldLabel}>{f.text_6 ?? t("ratingLabel")}</label>
         <div className={styles.starsRow}>
           {STAR_VALUES.map((value) => (
             <button
@@ -249,7 +253,7 @@ export const FeedbackForm = ({ onSuccess, onClose }) => {
             placeholder=" "
           />
           <label htmlFor="feedback-message" className={styles.floatingLabel}>
-            {t("messageLabel")} <span className={styles.required}>*</span>
+            {f.text_7 ?? t("messageLabel")} <span className={styles.required}>*</span>
           </label>
         </div>
         <div className={styles.helperText}>
@@ -268,7 +272,7 @@ export const FeedbackForm = ({ onSuccess, onClose }) => {
             </AnimatePresence>
           </div>
           <div className={`${styles.charCounter} ${messageLength < 10 || messageLength > 1000 ? styles.invalid : ""}`}>
-            {messageLength}/1000
+            {messageLength}{f.text_8 ?? '/1000'}
           </div>
         </div>
       </div>
@@ -298,7 +302,7 @@ export const FeedbackForm = ({ onSuccess, onClose }) => {
           />
           <span className={styles.checkmark}></span>
           <span className={styles.labelText}>
-            {t("termsLabel")} <span className={styles.required}>*</span>
+            {f.text_9 ?? t("termsLabel")} <span className={styles.required}>*</span>
           </span>
         </label>
         <AnimatePresence>
@@ -309,14 +313,14 @@ export const FeedbackForm = ({ onSuccess, onClose }) => {
               exit={{ opacity: 0, y: -5 }}
               className={styles.errorMessage}
             >
-              <span>⚠</span> {t("termsError")}
+              <span>⚠</span> {f.text_10 ?? t("termsError")}
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
       <div className={styles.disclaimer}>
-        <span>🔒</span> {t("disclaimer")}
+        <span>🔒</span> {f.text_11 ?? t("disclaimer")}
       </div>
 
       <div className={styles.actions}>
@@ -328,7 +332,7 @@ export const FeedbackForm = ({ onSuccess, onClose }) => {
           {isSubmitting ? (
             <span className={styles.spinner}></span>
           ) : (
-            t("submit")
+            (f.button_label_1 ?? t("submit"))
           )}
         </button>
         {onClose && (
@@ -338,7 +342,7 @@ export const FeedbackForm = ({ onSuccess, onClose }) => {
             className={styles.cancelButton}
             disabled={isSubmitting}
           >
-            {t("close")}
+            {f.button_label_2 ?? t("close")}
           </button>
         )}
       </div>

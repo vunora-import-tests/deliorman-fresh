@@ -8,8 +8,11 @@ import { getLocalizedTestimonialSliderData } from '@data/sliders/getLocalizedTes
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useMemo } from "react";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
 
 const TestimonialSlider = () => {
+  const sb = fetchSharedBlock("2f4828482b396b05", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const locale = useLocale();
   const localizedData = useMemo(() => getLocalizedTestimonialSliderData(locale), [locale]);
 
@@ -67,7 +70,7 @@ const TestimonialSlider = () => {
               <Link href={localizedData.button.link} className="tst-btn tst-anima-link light"><span>{localizedData.button.label}</span></Link>
               <div className="tst-slider-pagination tst-testi-pagination"></div>
               <div className="tst-nav tst-right">
-                <div className="tst-label">Slider navigation</div>
+                <div className="tst-label">{f.text_1 ?? 'Slider navigation'}</div>
                 <div className="tst-slider-btn tst-testi-prev"><i className="fas fa-arrow-left"></i></div>
                 <div className="tst-slider-btn tst-testi-next"><i className="fas fa-arrow-right"></i></div>
               </div>

@@ -7,8 +7,12 @@ import { useTranslations } from "next-intl";
 import PageBanner from "@components/PageBanner";
 import { FeedbackForm } from "@components/forms/FeedbackForm";
 import styles from "../../_styles/scss/ui/FeedbackPage.module.scss";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 export default function FeedbackPageContent() {
+  const { data: cmsPage } = fetchPageClient("feedback", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [showSuccess, setShowSuccess] = useState(false);
   const t = useTranslations("feedbackPage");
 
@@ -21,9 +25,9 @@ export default function FeedbackPageContent() {
     <>
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner
-          pageTitle={t("pageTitle")}
-          description={t("pageDescription")}
-          breadTitle={t("breadTitle")}
+          pageTitle={f.feedback_page_content_text_1 ?? t("pageTitle")}
+          description={f.feedback_page_content_text_2 ?? t("pageDescription")}
+          breadTitle={f.feedback_page_content_text_3 ?? t("breadTitle")}
         />
       </div>
       <div id="tst-dynamic-content" className="tst-dynamic-content">
@@ -33,10 +37,10 @@ export default function FeedbackPageContent() {
               <div className={styles.feedbackContainer}>
                 <div className={styles.feedbackHeader}>
                   <div className="tst-suptitle tst-suptitle-center tst-mb-15">
-                    {t("subtitle")}
+                    {f.feedback_page_content_text_4 ?? t("subtitle")}
                   </div>
-                  <h3 className="tst-mb-30">{t("title")}</h3>
-                  <p className="tst-text tst-mb-30">{t("description")}</p>
+                  <h3 className="tst-mb-30">{f.feedback_page_content_heading_1 ?? t("title")}</h3>
+                  <p className="tst-text tst-mb-30">{f.feedback_page_content_para_1 ?? t("description")}</p>
                 </div>
 
                 <AnimatePresence>
@@ -55,10 +59,10 @@ export default function FeedbackPageContent() {
                       }}
                     >
                       <h4 style={{ color: "#2ecc71", margin: "0 0 10px 0" }}>
-                        ✓ {t("successTitle")}
+                        ✓ {f.feedback_page_content_heading_2 ?? t("successTitle")}
                       </h4>
                       <p style={{ margin: 0, fontSize: "16px" }}>
-                        {t("successMessage")}
+                        {f.feedback_page_content_para_2 ?? t("successMessage")}
                       </p>
                     </motion.div>
                   )}

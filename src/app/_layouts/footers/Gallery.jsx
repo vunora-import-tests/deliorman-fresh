@@ -7,11 +7,15 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { useState, useMemo, useCallback, lazy, Suspense, startTransition, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/src/i18n/navigation";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 // Lazy load Lightbox - only load when user clicks (reduces initial INP impact)
 const Lightbox = lazy(() => import("yet-another-react-lightbox"));
 
 const FooterGalleryModule = ( { items, button, buttonLabel } ) => {
+  const sb = fetchSharedBlock("50a788db4537d093", { locale: useLocale() });
+  const f = useSharedFields(sb.data);
   const t = useTranslations("common");
   const [img, setImg] = useState(false);
   const [initialIndex, setInitialIndex] = useState(0);
@@ -106,7 +110,7 @@ const FooterGalleryModule = ( { items, button, buttonLabel } ) => {
                         aria-label={
                           item.alt
                             ? t("openZoomedImageWithAlt", { alt: item.alt })
-                            : t("openZoomedImage")
+                            : (f.link_label_1 ?? t("openZoomedImage"))
                         }
                     >
                         <i className="fas fa-search-plus" aria-hidden="true"></i>
@@ -121,7 +125,7 @@ const FooterGalleryModule = ( { items, button, buttonLabel } ) => {
                 <button
                     type="button"
                     className="tst-slider-btn tst-fg-prev"
-                    aria-label={t("previousPhotos")}
+                    aria-label={f.button_label_1 ?? t("previousPhotos")}
                     style={{ background: 'none', border: 'none', padding: 0 }}
                 >
                     <i className="fas fa-arrow-left" aria-hidden="true"></i>
@@ -129,7 +133,7 @@ const FooterGalleryModule = ( { items, button, buttonLabel } ) => {
                 <button
                     type="button"
                     className="tst-slider-btn tst-fg-next"
-                    aria-label={t("nextPhotos")}
+                    aria-label={f.button_label_2 ?? t("nextPhotos")}
                     style={{ background: 'none', border: 'none', padding: 0 }}
                 >
                     <i className="fas fa-arrow-right" aria-hidden="true"></i>

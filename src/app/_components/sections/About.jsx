@@ -4,8 +4,11 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/src/i18n/navigation";
 import { useMemo } from "react";
 import { getLocalizedAboutData } from "@data/sections/about/getLocalizedAboutData";
+import { fetchSharedBlock, useSharedFields } from "../../../lib/vunora";
 
 const AboutSection = () => {
+  const sb = fetchSharedBlock("ea1ddc54ee7e410d");
+  const f = useSharedFields(sb.data);
     const locale = useLocale();
     const t = useTranslations("aboutSections.intro");
     const localizedData = useMemo(() => getLocalizedAboutData(locale), [locale]);
@@ -34,7 +37,7 @@ const AboutSection = () => {
               <div className="col-lg-6">
 
                 <div className="tst-about-cover tst-mb-60">
-                  <Image src={localizedData.image?.url || "/img/outdoor_footage/IMG_9339.webp"} alt={localizedData.image?.alt || "About Deliorman Restaurant"} className="tst-cover" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+                  <Image src={f.localized_data_image_1 ?? (localizedData.image?.url || "/img/outdoor_footage/IMG_9339.webp")} alt={localizedData.image?.alt || (f.localized_data_image_2 ?? 'About Deliorman Restaurant')} className="tst-cover" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
                   <div className="tst-overlay"></div>
                 </div>
 
