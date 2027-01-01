@@ -71,7 +71,7 @@ const CateringServices = () => {
                       </div>
                     ) : (
                       <Image
-                        src="/img/indoor_footage/IMG_93.webp"
+                        src={"/img/decoration_footage/ukrasa5.webp"}
                         alt={f.content_main_image_alt_1 ?? content.main.imageAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
