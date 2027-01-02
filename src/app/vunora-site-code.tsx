@@ -7,6 +7,7 @@
 // ships a <script> AND a <noscript><iframe>), so the head slot renders as
 // the FIRST child of <body> — the placement Next's own @next/third-parties
 // GoogleTagManager uses — and the body-end slot as the last.
+import type { ReactElement } from 'react'
 import { VunoraRuntime } from './vunora-runtime'
 import { VunoraOrganization } from '../lib/vunora'
 
@@ -161,7 +162,11 @@ export async function fetchSiteCode(): Promise<VunoraSiteCodeSlots> {
   }
 }
 
-export async function VunoraSiteCode({ slot }: { slot: 'head' | 'body-end' }) {
+export function VunoraSiteCode(props: { slot: 'head' | 'body-end' }): ReactElement | null {
+  return vunoraSiteCode(props) as unknown as ReactElement | null
+}
+
+async function vunoraSiteCode({ slot }: { slot: 'head' | 'body-end' }) {
   const code = await fetchSiteCode()
   const value = slot === 'head' ? code.head : code.bodyEnd
   // Vunora's browser runtime: a client module the server render mounts once

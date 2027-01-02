@@ -4074,6 +4074,19 @@ function initVunoraClickToEdit() {
     if (drag && drag.pointerId === e.pointerId) __vunoraCancelCanvasNativeDrag(false)
   }, true)
 
+  document.addEventListener('dragover', function (e: any) {
+    if (!alive() || !__vunoraPreviewSessionId()) return
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') !== -1) e.preventDefault()
+  }, true)
+  document.addEventListener('drop', function (e: any) {
+    if (!alive() || !__vunoraPreviewSessionId()) return
+    var files: any[] = Array.from((e.dataTransfer && e.dataTransfer.files) || [])
+    if (!files.length) return
+    e.preventDefault()
+    e.stopPropagation()
+    __vunoraRefuseEdit(files.every(function (f) { return /^image\//.test(f.type) }) ? 'picture' : 'file')
+  }, true)
+
   window.addEventListener('keydown', function (e) {
     if (!alive()) return
     if (e.key !== 'Escape') return
