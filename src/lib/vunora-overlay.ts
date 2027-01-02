@@ -596,12 +596,28 @@ function __vunoraPaintImageSource(docId: string, name: string, value: string) {
   try {
     if (src.charAt(0) !== '/' && !new URL(src).hostname) return false
     var targets = __vunoraImageTargets(proof, owner, 'pages:' + docId + ':' + name)
-    var img = targets[0]
-    if (targets.length !== 1 || !img || img.tagName !== 'IMG' || !document.body.contains(img)) return false
-    if (img.closest('picture') || __vunoraFieldMatchSkip(img)) return false
-    proof.imageNode = img
-    img.removeAttribute('srcset')
-    if (img.getAttribute('src') !== src) img.setAttribute('src', src)
+    if (!targets.length) return false
+    for (var img of targets) {
+      if (img.tagName !== 'IMG' || !document.body.contains(img) || img.closest('picture') || __vunoraFieldMatchSkip(img)) return false
+      if (targets.length > 1 && (owner.indexOf('#picture/') >= 0 || !proof.imageValue ||
+        (__vunoraDrawnImage(img) !== proof.imageValue && !proof.originals?.has(img)))) return false
+    }
+    if (owner.indexOf('#picture/') >= 0) proof.imageNode = targets[0]
+    if (!proof.originals) proof.originals = new WeakMap()
+    for (var target of targets) {
+      var original = proof.originals.get(target)
+      if (!original) {
+        original = { src: target.getAttribute('src'), srcset: target.getAttribute('srcset'), address: __vunoraDrawnImage(target) }
+        proof.originals.set(target, original)
+      }
+      if (src === original.address) {
+        target.setAttribute('src', original.src)
+        if (original.srcset !== null) target.setAttribute('srcset', original.srcset)
+      } else {
+        target.removeAttribute('srcset')
+        if (target.getAttribute('src') !== src) target.setAttribute('src', src)
+      }
+    }
     return true
   } catch (e) { return false }
 }
@@ -3457,6 +3473,11 @@ function __vunoraFieldInput(edit: any, value: string | null) {
 function __vunoraStartCanvasFieldEdit(target: any, caret: any) {
   if (!__vunoraTrustedParentOrigin() || !__vunoraPreviewSessionId()) return false
   var host = target.el
+  var place = __vunoraFieldAnchor(target.collection, target.docId, target.fieldName)
+  if (target.collection === 'pages' && (/#literal\/[^#]+\.\d+(?:\.|$)/.test(place || '') || (!place && target.fieldName.startsWith('list_')))) {
+    var key = JSON.stringify([target.tag, target.anchor, __vunoraCanvasClip(host.textContent, __VUNORA_CANVAS_MAX_TEXT)])
+    if (target.callSite || !Object.prototype.hasOwnProperty.call(__vunoraCanvasTextOpen, key)) return false
+  }
   if (host.getAttribute('data-vunora-editing') === '1' || host.getAttribute('data-vunora-saving') === '1') return false
   if (__vunoraActiveEdit) __vunoraCommitEdit(__vunoraActiveEdit)
   var editEl = host

@@ -6,7 +6,7 @@
 const BAKED_API_URL = "https://vunora-app-732451081678.us-east4.run.app"
 const BAKED_WEBSITE_ID = "263"
 const BAKED_PUBLISHABLE_KEY = "vnr_pk_888b3c5340564abba7b1ff5b110aaab1565a9a023433c0ea"
-const BAKED_SITE_URL = "https://www.restorantdeliorman.com"
+const BAKED_SITE_URL = "https://deliorman-first.vercel.app"
 const BAKED_CONSENT = null
 export const vunoraConsentSignal = (): string | null => BAKED_CONSENT
 interface VunoraProcessEnv {

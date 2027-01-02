@@ -1,0 +1,130 @@
+/* Added by Vunora: your blog styles. Scoped to the blog's two pages. You can edit this file. */
+.vunoraBlog {
+  padding: 2rem 0 3rem;
+  line-height: 1.6;
+}
+.vunoraBlog h1 {
+  font-size: 2.25em;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+.vunoraBlog h2 {
+  font-size: 1.375em;
+  line-height: 1.3;
+  margin: 0 0 0.25rem;
+}
+.vunoraBlog p {
+  margin: 0 0 1rem;
+}
+.vunoraBlog a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.vunoraBlog article h2 a {
+  text-decoration: none;
+}
+.vunoraBlog article h2 a:hover {
+  text-decoration: underline;
+}
+.vunoraBlog ul {
+  display: block;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+.vunoraBlog li {
+  margin: 0 0 1.25rem;
+}
+.vunoraBlog nav {
+  margin: 0 0 1.5rem;
+}
+.vunoraBlog nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+.vunoraBlog nav li {
+  margin: 0;
+}
+.vunoraBlog nav p {
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+.vunoraBlog nav[data-pages] {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+.vunoraBlog [aria-current='page'] {
+  font-weight: 600;
+  text-decoration: none;
+}
+.vunoraBlog time {
+  display: block;
+  opacity: 0.75;
+  font-size: 0.875em;
+}
+.vunoraBlog img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 1.5rem;
+}
+.vunoraBlog article {
+  margin: 0 0 2rem;
+}
+.vunoraBlog article > time:not(:last-child) {
+  margin: 0 0 0.75rem;
+}
+.vunoraBlog article ul,
+.vunoraBlog article ol {
+  list-style: disc;
+  margin: 0 0 1rem;
+  padding: 0 0 0 1.5em;
+}
+.vunoraBlog article ol {
+  list-style: decimal;
+}
+.vunoraBlog article li {
+  list-style: inherit;
+  margin: 0 0 0.25rem;
+}
+.vunoraBlog article > * + h2,
+.vunoraBlog article > * + h3,
+.vunoraBlog article > * + h4 {
+  margin: 1.5rem 0 0.5rem;
+}
+.vunoraBlog article > h3 {
+  font-size: 1.25em;
+  line-height: 1.3;
+}
+.vunoraBlog article > h4 {
+  font-size: 1.125em;
+  line-height: 1.3;
+}
+.vunoraBlog article > blockquote {
+  margin: 0 0 1rem;
+  padding: 0 0 0 1rem;
+  border-left: 3px solid currentColor;
+}
+.vunoraBlog article > table {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+}
+.vunoraBlog article td,
+.vunoraBlog article th {
+  padding: 0.5rem;
+  border: 1px solid currentColor;
+  text-align: start;
+}
+.vunoraBlog article td > p,
+.vunoraBlog article th > p {
+  margin: 0;
+}
+.vunoraBlog article pre {
+  overflow-x: auto;
+}
