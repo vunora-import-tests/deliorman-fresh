@@ -76,7 +76,7 @@ export default function Lightbox({
               onClick={onClose}
               aria-label={f.lightbox_button_label_1 ?? t('closeImage')}
             >
-              ×
+              {f.lightbox_button_label_5 ?? '×'}
             </button>
 
             {onPrev && (
@@ -86,7 +86,7 @@ export default function Lightbox({
                 onClick={onPrev}
                 aria-label={f.lightbox_button_label_2 ?? t('showPrevious')}
               >
-                ‹
+                {f.lightbox_button_label_6 ?? '‹'}
               </button>
             )}
 
@@ -107,7 +107,7 @@ export default function Lightbox({
                 onClick={onNext}
                 aria-label={f.lightbox_button_label_3 ?? t('showNext')}
               >
-                ›
+                {f.lightbox_button_label_4 ?? '›'}
               </button>
             )}
 

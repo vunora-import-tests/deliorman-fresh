@@ -6,7 +6,7 @@
 const BAKED_API_URL = "https://vunora-app-732451081678.us-east4.run.app"
 const BAKED_WEBSITE_ID = "263"
 const BAKED_PUBLISHABLE_KEY = "vnr_pk_888b3c5340564abba7b1ff5b110aaab1565a9a023433c0ea"
-const BAKED_SITE_URL = null
+const BAKED_SITE_URL = "https://www.restorantdeliorman.com"
 const BAKED_CONSENT = null
 export const vunoraConsentSignal = (): string | null => BAKED_CONSENT
 interface VunoraProcessEnv {
@@ -416,6 +416,7 @@ export function vunoraPostBySlugUrl(slug: string, locale?: string, type?: string
 export async function vunoraLoadPosts(
   opts: VunoraPostsOptions,
   init: RequestInit = {},
+  onHttpError: 'null' | 'throw' = 'null',
 ): Promise<VunoraPost[] | null> {
   const headers = vunoraUsesFeedRoute(opts)
     ? { Accept: 'application/json', ...(VUNORA_KEY ? { Authorization: `Bearer ${VUNORA_KEY}` } : {}) }
@@ -424,7 +425,10 @@ export async function vunoraLoadPosts(
   const pages = opts.all ? VUNORA_MAX_POST_PAGES : 1
   for (let page = 1; page <= pages; page++) {
     const res = await vunoraFetch(vunoraPostsUrl(opts, opts.all ? page : undefined), { ...init, headers })
-    if (!res.ok) return null
+    if (!res.ok) {
+      if (onHttpError === 'throw') throw vunoraReadFailed('Vunora posts read', res.status)
+      return null
+    }
     const json = (await res.json()) as { docs?: VunoraPost[]; hasNextPage?: boolean }
     if (!Array.isArray(json.docs)) return null
     out.push(...json.docs)
@@ -602,6 +606,7 @@ type FieldProxy = {
   button_aria_label_1?: string
   button_aria_label_2?: string
   button_label_1?: string
+  button_label_1_1?: string
   button_label_2?: string
   button_label_5?: string
   common_banner_image_alt_1?: string
@@ -1192,6 +1197,15 @@ type FieldProxy = {
   data_menu_categories_items_text_11_7?: string
   data_menu_categories_items_text_11_8?: string
   data_menu_categories_items_text_14_1?: string
+  data_menu_categories_items_text_14_10?: string
+  data_menu_categories_items_text_14_11?: string
+  data_menu_categories_items_text_14_12?: string
+  data_menu_categories_items_text_14_13?: string
+  data_menu_categories_items_text_14_14?: string
+  data_menu_categories_items_text_14_15?: string
+  data_menu_categories_items_text_14_16?: string
+  data_menu_categories_items_text_14_17?: string
+  data_menu_categories_items_text_14_18?: string
   data_menu_categories_items_text_14_2?: string
   data_menu_categories_items_text_14_3?: string
   data_menu_categories_items_text_14_4?: string
@@ -1199,6 +1213,7 @@ type FieldProxy = {
   data_menu_categories_items_text_14_6?: string
   data_menu_categories_items_text_14_7?: string
   data_menu_categories_items_text_14_8?: string
+  data_menu_categories_items_text_14_9?: string
   data_menu_categories_items_text_1_12?: string
   data_menu_categories_items_text_1_8?: string
   data_menu_categories_items_text_1_9?: string
@@ -1636,6 +1651,10 @@ type FieldProxy = {
   field_picture_on_the_masa_masthead_page_1?: string
   field_picture_on_the_offline_page_1?: string
   field_picture_on_the_special_days_page_1?: string
+  filters_all_1?: string
+  filters_decoration_1?: string
+  filters_indoor_1?: string
+  filters_outdoor_1?: string
   footer_address_label_1?: string
   footer_address_value_1?: string
   footer_copyright_1?: string
@@ -1684,9 +1703,13 @@ type FieldProxy = {
   lightbox_button_label_1?: string
   lightbox_button_label_2?: string
   lightbox_button_label_3?: string
+  lightbox_button_label_4?: string
+  lightbox_button_label_5?: string
+  lightbox_button_label_6?: string
   lightbox_text_1?: string
   lightbox_text_2?: string
   link_href_1?: string
+  link_href_2?: string
   link_label_1?: string
   link_label_2?: string
   list_src_app_components_common_language_switcher_locale_config_bg_name_1?: string
@@ -1755,6 +1778,18 @@ type FieldProxy = {
   list_src_app_locale_pages_page_copy_legacy_page_copy_bg_reservation_2_page_description_1?: string
   list_src_app_locale_pages_page_copy_legacy_page_copy_bg_services_bread_title_1?: string
   list_src_app_locale_pages_page_copy_legacy_page_copy_bg_services_page_description_1?: string
+  list_src_app_locale_pages_services_page_services_service_item_button_label_1?: string
+  list_src_app_locale_pages_services_page_services_service_item_button_label_2?: string
+  list_src_app_locale_pages_services_page_services_service_item_button_label_3?: string
+  list_src_app_locale_pages_services_page_services_service_item_content_description_1?: string
+  list_src_app_locale_pages_services_page_services_service_item_content_description_2?: string
+  list_src_app_locale_pages_services_page_services_service_item_content_description_3?: string
+  list_src_app_locale_pages_services_page_services_service_item_content_subtitle_1?: string
+  list_src_app_locale_pages_services_page_services_service_item_content_subtitle_2?: string
+  list_src_app_locale_pages_services_page_services_service_item_content_subtitle_3?: string
+  list_src_app_locale_pages_services_page_services_service_item_content_title_1?: string
+  list_src_app_locale_pages_services_page_services_service_item_content_title_2?: string
+  list_src_app_locale_pages_services_page_services_service_item_content_title_3?: string
   list_src_app_locale_pages_terms_content_terms_content_bg_banner_bread_title_1?: string
   list_src_app_locale_pages_terms_content_terms_content_bg_banner_description_1?: string
   list_src_app_locale_pages_terms_content_terms_content_bg_sections_collected_data_items_1?: string
@@ -2285,6 +2320,7 @@ type FieldProxy = {
   text_18?: string
   text_2?: string
   text_3?: string
+  text_3_2?: string
   text_4?: string
   text_5?: string
   text_6?: string
@@ -2300,6 +2336,7 @@ type FieldProxy = {
   trust_indicators_text_7?: string
   trust_indicators_text_8?: string
   use_reservation_form_text_1?: string
+  use_reservation_form_text_2?: string
 }
 
 export type VunoraGlobal = {
@@ -2586,11 +2623,15 @@ function vunoraNoteMiss(id: string): void {
   }
   vunoraMissedAt.set(id, Date.now())
 }
+function vunoraNoteSlow(startedAt: number): void {
+  const now = Date.now()
+  const elapsed = now - startedAt
+  if (elapsed >= 0 && elapsed <= VUNORA_TIMEOUT_MS + VUNORA_SERVER_WAIT_MS) vunoraSlowAt = now
+}
 function vunoraFirstRead(read: Promise<void>): void {
-  if (Date.now() - vunoraSlowAt < VUNORA_SERVER_FRESH_MS) return
-  vunoraWaitFor(read, VUNORA_TIMEOUT_MS, () => {
-    vunoraSlowAt = Date.now()
-  })
+  const startedAt = Date.now()
+  if (!vunoraWaits.has(read) && startedAt - vunoraSlowAt < VUNORA_SERVER_FRESH_MS) return
+  vunoraWaitFor(read, VUNORA_TIMEOUT_MS, () => vunoraNoteSlow(startedAt))
 }
 function vunoraWaitFor(read: Promise<void>, ms: number, onTimeout?: () => void): void {
   const waited = vunoraWaits.get(read)
@@ -2684,6 +2725,7 @@ function vunoraRead<T>(
     result.settled = true
     return result
   }
+  const startedAt = vunoraServerRuntime() ? Date.now() : 0
   const request: Promise<void> = load()
     .then(
       (value) => {
@@ -2702,7 +2744,7 @@ function vunoraRead<T>(
           vunoraFailures.delete(vunoraFailures.keys().next().value as string)
         }
         vunoraFailures.set(id, { at: Date.now(), count: (vunoraFailures.get(id)?.count ?? 0) + 1, outage: vunoraIsOutage(err) })
-        if (vunoraIsOutage(err)) vunoraSlowAt = Date.now()
+        if (vunoraIsOutage(err)) vunoraNoteSlow(startedAt)
         if (withFallback) result.fallback = true
       },
     )
@@ -3907,7 +3949,7 @@ async function vunoraRequestFacts(): Promise<Record<string, string>> {
 }
 export async function fetchSharedBlockServer(
   sharedKey: string,
-  context?: VunoraSharedConsumerContext,
+  context?: VunoraSharedConsumerContext & { fallbackLocale?: false },
 ): Promise<{ data: VunoraSharedBlock | null }> {
   if (!API_URL || !WEBSITE_ID) return { data: null }
   const personalized = typeof context?.visitorId === 'string'
@@ -3925,16 +3967,18 @@ export async function fetchSharedBlockServer(
   const urlFor = (locale?: string) =>
     `${API_URL}/api/vunora/shared-block?websiteId=${encodeURIComponent(WEBSITE_ID)}&key=${encodeURIComponent(sharedKey)}` +
     (locale ? `&locale=${encodeURIComponent(locale)}` : '') +
+    (context?.fallbackLocale === false ? '&fallback-locale=none' : '') +
     experimentQuery
   const headers = { Accept: 'application/json', ...(VUNORA_KEY ? { 'x-vunora-key': VUNORA_KEY } : {}) }
   const read = async (locale?: string): Promise<VunoraSharedBlock | null> => {
     const res = await vunoraFetch(urlFor(locale), personalized
         ? { headers, cache: 'no-store' }
         : { headers, next: { revalidate: 60, tags: [`shared-block:${sharedKey}`] } })
-    if (!res.ok) throw new Error('Vunora shared block read failed: ' + String(res.status))
+    if (!res.ok) throw vunoraReadFailed('Vunora shared block read', res.status)
     return (await res.json()) as VunoraSharedBlock
   }
   try {
+    if (context?.fallbackLocale === false) return { data: await read(context.locale) }
     return { data: await vunoraWithDefaultBlockRows(sharedKey, context?.locale, await read(context?.locale), () => read()) }
   } catch {
     return { data: null }
@@ -4000,7 +4044,7 @@ export function fetchPageClient(
   return vunoraRead('page', personalized ? vunoraVisitorStore(clientCache) : clientCache, key, async () => {
     const r = await vunoraFetch(url, personalized ? { headers, cache: 'no-store' } : { headers })
     if (r.status === 404) return null
-    if (!r.ok) throw new Error('Vunora page read failed: ' + String(r.status))
+    if (!r.ok) throw vunoraReadFailed('Vunora page read', r.status)
     const j = (await r.json()) as { docs?: VunoraPage[] }
     return vunoraWithDefaultRows(slug, opts.locale, j?.docs?.[0] ?? null, (base) => vunoraReadPageDoc(slug, base))
   }, JSON.stringify([slug, opts.locale, null]))
@@ -4188,7 +4232,7 @@ export function fetchPostsClient(
     return { data: null, settled: true, fallback: true }
   }
   return vunoraDrawnList(clientPostsCache, key, vunoraRead('posts', clientPostsCache, key, async () => {
-    const docs = await vunoraLoadPosts(opts)
+    const docs = await vunoraLoadPosts(opts, {}, 'throw')
     if (docs === null) throw new Error('Vunora posts read failed')
     return docs
   }, key, true))
@@ -4636,6 +4680,7 @@ if (typeof window !== 'undefined' && API_URL && WEBSITE_ID && process.env.NEXT_P
       if (target.closest('[data-no-track]')) return
       const el = target.closest('a, button, [role="button"]') as HTMLElement | null
       if (!el) return
+      const blockRoot = el.closest('[data-vunora-block-id]')
       track('click', {
         tag: el.tagName.toLowerCase(),
         href: el.getAttribute('href') || undefined,
@@ -4646,8 +4691,9 @@ if (typeof window !== 'undefined' && API_URL && WEBSITE_ID && process.env.NEXT_P
         px: e.pageX, py: e.pageY,
         sx: window.scrollX, sy: window.scrollY,
         vw: window.innerWidth, vh: window.innerHeight,
+        block_id: blockRoot?.getAttribute('data-vunora-block-id') || undefined,
       })
-      const experimentContext = experimentContextForRoot(el.closest('[data-vunora-block-id]'))
+      const experimentContext = experimentContextForRoot(blockRoot)
       if (experimentContext) track('cta_clicked', experimentContext)
     }, { capture: true, passive: true })
     let errCount = 0
@@ -4691,6 +4737,7 @@ if (typeof window !== 'undefined' && API_URL && WEBSITE_ID && process.env.NEXT_P
     }, { capture: true, passive: true })
 
     installVendorFormListeners(track)
+    installFormStartListener(track)
 
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(true) })
     window.addEventListener('pagehide', () => flush(true))
@@ -4775,8 +4822,8 @@ if (typeof window !== 'undefined' && API_URL && WEBSITE_ID && process.env.NEXT_P
 }
 
 // ── Vunora Session Recording (rrweb, on-demand) ─────────────────────────
-const RRWEB_CDN_URL = "https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.4/dist/rrweb.min.js"
-const RRWEB_CDN_INTEGRITY = "sha384-UpKcjeLZtEcYxELLISURK3MAcN3KQdTx8iygewcEWVl8LqgVrftgiMtuMHod7D8e"
+const RRWEB_PATH = "/api/track/recorder/rrweb-2.0.0-alpha.4.js"
+const RRWEB_INTEGRITY = "sha384-UpKcjeLZtEcYxELLISURK3MAcN3KQdTx8iygewcEWVl8LqgVrftgiMtuMHod7D8e"
 
 function hasSessionRecordingConsent() {
   if (typeof document === 'undefined') return false
@@ -4958,7 +5005,21 @@ function installVendorFormListeners(
   try { window.addEventListener('load', attach) } catch (err) { /* no load event */ }
 }
 
-function loadRrwebFromCdn(): Promise<{ record: (opts: Record<string, unknown>) => unknown } | null> {
+function installFormStartListener(
+  track: (event: string, properties?: Record<string, unknown>) => void,
+): void {
+  const started = new WeakSet<Element>()
+  document.addEventListener('focusin', (e: FocusEvent) => {
+    const at = e.target as Element | null
+    const field = at && at.closest ? at.closest('input, select, textarea, [contenteditable]') : null
+    const form = field ? field.closest('form') : null
+    if (!form || started.has(form) || form.closest('[data-no-track]') || isVendorRenderedForm(form)) return
+    started.add(form)
+    track('form_start', { id: form.getAttribute('id') || undefined, name: form.getAttribute('name') || undefined })
+  }, { capture: true, passive: true })
+}
+
+function loadRrweb(): Promise<{ record: (opts: Record<string, unknown>) => unknown } | null> {
   return new Promise((resolve) => {
     const existing = (window as unknown as { rrweb?: { record?: unknown } }).rrweb
     if (existing && typeof existing.record === 'function') {
@@ -4966,8 +5027,8 @@ function loadRrwebFromCdn(): Promise<{ record: (opts: Record<string, unknown>) =
     }
     try {
       const s = document.createElement('script')
-      s.src = RRWEB_CDN_URL
-      s.integrity = RRWEB_CDN_INTEGRITY
+      s.src = API_URL + RRWEB_PATH
+      s.integrity = RRWEB_INTEGRITY
       s.async = true
       s.crossOrigin = 'anonymous'
       s.onload = () => {
@@ -5032,7 +5093,7 @@ if (typeof window !== 'undefined' && API_URL && WEBSITE_ID && process.env.NEXT_P
       if (!res.ok) return
       const cfg = (await res.json()) as { recording?: boolean }
       if (!cfg || cfg.recording !== true) return
-      const mod = await loadRrwebFromCdn()
+      const mod = await loadRrweb()
       if (mod && typeof mod.record === 'function') startSessionRecording(mod.record)
     } catch { /* fail silent */ }
   })
@@ -5406,7 +5467,11 @@ export async function fetchSiteOrganization(): Promise<string | undefined> {
   }
 }
 
-export async function VunoraOrganization(): Promise<React.ReactElement | null> {
+export function VunoraOrganization(): React.ReactElement | null {
+  return vunoraOrganization() as unknown as React.ReactElement | null
+}
+
+async function vunoraOrganization(): Promise<React.ReactElement | null> {
   const ld = await fetchSiteOrganization()
   if (!ld) return null
   return React.createElement('script', { type: 'application/ld+json', dangerouslySetInnerHTML: { __html: ld } })
@@ -5569,8 +5634,8 @@ export function vunoraLocale(
 // language (a literal in its code). A language with no row of its own for one
 // reads the default language's row, so an edit there reaches it.
 vunoraFollowDefault.locale = "bg"
-vunoraFollowDefault.pages = {"history":["text_1","text_2","text_3","text_4","text_5","text_6","text_7","text_8","text_9","text_10","text_11","text_12","text_13","text_14","text_15","text_16","text_17","text_18"],"lunch-menu":["link_href_1","para_8"],"menu-2":["menu_filtered2_para_1","menu_item2_text_1"],"onepage":["menufiltered_subtitle_1","menufiltered_title_1","menufiltered_description_1"],"qr-menu":["qr_menu_tool_text_3","qr_menu_tool_text_4","qr_menu_tool_text_6","qr_menu_tool_text_12"],"reservation-2":["open_table_form_text_1","open_table_form_text_2","open_table_form_text_3","open_table_form_text_4","open_table_form_text_5","open_table_form_text_6","open_table_form_text_7","open_table_form_text_8","open_table_form_text_9","open_table_form_text_10","open_table_form_text_11","open_table_form_text_12","open_table_form_text_13","open_table_form_text_14","open_table_form_text_15","open_table_form_text_16","open_table_form_text_17","open_table_form_text_18","open_table_form_text_19","open_table_form_text_20","open_table_form_text_21","open_table_form_text_22","open_table_form_text_23","open_table_form_text_24","open_table_form_text_25","open_table_form_text_26","open_table_form_text_27","open_table_form_text_28","open_table_form_text_29","open_table_form_text_30","open_table_form_text_31","open_table_form_text_32","open_table_form_text_33","open_table_form_text_34","open_table_form_text_35","open_table_form_text_36","open_table_form_text_37","open_table_form_text_38","open_table_form_text_39","open_table_form_text_40","open_table_form_text_41","open_table_form_text_42","open_table_form_text_43","open_table_form_text_44","open_table_form_text_45","open_table_form_text_46","open_table_form_text_47","open_table_form_text_48","open_table_form_text_49","open_table_form_text_50","open_table_form_text_51","open_table_form_text_52","open_table_form_text_53","open_table_form_text_54","open_table_form_text_55","open_table_form_text_56","open_table_form_text_57","open_table_form_text_58","open_table_form_text_59","open_table_form_text_60","open_table_form_text_61","open_table_form_text_62","open_table_form_text_63","open_table_form_text_64","open_table_form_text_65","open_table_form_text_66","open_table_form_text_67","open_table_form_text_68","open_table_form_text_69","open_table_form_text_70","open_table_form_text_71","open_table_form_text_72","open_table_form_text_73","open_table_form_text_74","open_table_form_text_75","open_table_form_text_76","open_table_form_text_77","open_table_form_text_78","open_table_form_text_79","open_table_form_text_80","open_table_form_text_81","open_table_form_text_82","open_table_form_text_83","open_table_form_text_84","open_table_form_para_1","open_table_form_image_alt_1"],"services":["serviceitem_content_1","serviceitem_content_2","serviceitem_content_3","serviceitem_button_1","serviceitem_image_1","serviceitem_content_4","serviceitem_content_5","serviceitem_content_6","serviceitem_button_2","serviceitem_image_2","serviceitem_content_7","serviceitem_content_8","serviceitem_content_9","serviceitem_button_3","serviceitem_image_3"],"special-days":["para_2","para_3"],"table":["masa_category_bar_nav_aria_label_1","masa_client_link_href_1","masa_client_link_label_1","masa_drawer_text_2","masa_drawer_text_4","masa_drawer_text_5","masa_drawer_text_6","masa_taste_wizard_text_4","masa_taste_wizard_text_5","masa_taste_wizard_button_aria_label_1"],"offline":["heading_1","para_1","button_label_1","para_2","para_3","para_4","para_5"]}
-vunoraFollowDefault.blocks = {"04c486db19c8adcc":["text_1"],"1efd8fb9f0c75881":["para_1"],"2f4828482b396b05":["text_1"],"5be4641bea684b20":["text_1","button_aria_label_1","button_aria_label_2"],"8c72f7025bf08c1e":["text_8"],"978b98a7d371d498":["text_2","text_5","link_label_1","text_8","text_13"],"ca4dc896cbae9eb7":["link_label_1","link_label_2","para_1"],"ccbcee8406123a68":["list_src_app_components_common_language_switcher_locale_config_bg_name_1","list_src_app_components_common_language_switcher_locale_config_en_name_1","list_src_app_components_common_language_switcher_locale_config_tr_name_1"],"ea1ddc54ee7e410d":["text_2"]}
+vunoraFollowDefault.pages = {"gallery":["lightbox_button_label_5","lightbox_button_label_6","lightbox_button_label_4"],"history":["text_1","text_2","text_3","text_4","text_5","text_6","text_7","text_8","text_9","text_10","text_11","text_12","text_13","text_14","text_15","text_16","text_17","text_18"],"lunch-menu":["link_href_1","para_8"],"menu-2":["menu_filtered2_para_1","menu_item2_text_1"],"onepage":["text_1"],"qr-menu":["qr_menu_tool_text_3","qr_menu_tool_text_4","qr_menu_tool_text_6","qr_menu_tool_text_12"],"reservation-2":["open_table_form_text_1","open_table_form_text_2","open_table_form_text_3","open_table_form_text_4","open_table_form_text_5","open_table_form_text_6","open_table_form_text_7","open_table_form_text_8","open_table_form_text_9","open_table_form_text_10","open_table_form_text_11","open_table_form_text_12","open_table_form_text_13","open_table_form_text_14","open_table_form_text_15","open_table_form_text_16","open_table_form_text_17","open_table_form_text_18","open_table_form_text_19","open_table_form_text_20","open_table_form_text_21","open_table_form_text_23","open_table_form_text_25","open_table_form_text_27","open_table_form_text_29","open_table_form_text_31","open_table_form_text_33","open_table_form_text_35","open_table_form_text_37","open_table_form_text_39","open_table_form_text_41","open_table_form_text_43","open_table_form_text_45","open_table_form_text_46","open_table_form_text_47","open_table_form_text_49","open_table_form_text_51","open_table_form_text_53","open_table_form_text_55","open_table_form_text_57","open_table_form_text_59","open_table_form_text_61","open_table_form_text_63","open_table_form_text_65","open_table_form_text_67","open_table_form_text_69","open_table_form_text_71","open_table_form_text_73","open_table_form_text_75","open_table_form_text_77","open_table_form_text_79","open_table_form_text_81","open_table_form_text_83","open_table_form_text_84","open_table_form_para_1","open_table_form_image_alt_1"],"special-days":["para_2","para_3"],"offline":["heading_1","para_1","button_label_1","para_2","para_3","para_4","para_5"]}
+vunoraFollowDefault.blocks = {"04c486db19c8adcc":["text_1"],"0798578ef92563ff":["text_11","text_8","text_9","text_10"],"1efd8fb9f0c75881":["para_1"],"2f4828482b396b05":["text_1"],"5be4641bea684b20":["text_1","button_aria_label_1","button_aria_label_2"],"8c72f7025bf08c1e":["text_16","text_8"],"978b98a7d371d498":["text_2","text_5","link_label_1","text_8","text_13"],"ca4dc896cbae9eb7":["link_label_1","link_label_2","para_1"],"ccbcee8406123a68":["list_src_app_components_common_language_switcher_locale_config_bg_name_1","list_src_app_components_common_language_switcher_locale_config_en_name_1","list_src_app_components_common_language_switcher_locale_config_tr_name_1"],"ea1ddc54ee7e410d":["localized_data_image_2"]}
 
 // The site's next-intl words (the "Site text" block), registered for click-to-edit in a preview only.
 const VUNORA_SITE_DICTIONARY_KEY = "6e6db8865f0d3953"
